@@ -2,8 +2,6 @@
 
 An Estonian dictionary API and MCP server on top of [Ekilex](https://ekilex.ee), the dictionary system of the Institute of the Estonian Language (EKI). It is a Rust rewrite of the v2 API of [NoorKaru/sonad-api](https://github.com/NoorKaru/sonad-api).
 
-The rewrite is in progress, and there is no release yet.
-
 | Address | Answer |
 |---|---|
 | `/v2/{word}` | the entries of an Estonian word as JSON |
