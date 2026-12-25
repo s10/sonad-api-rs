@@ -3,6 +3,30 @@ use serde::{Serialize, Serializer};
 
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
+pub struct WordAnswer<'a> {
+    requested_word: &'a str,
+    estonian_word: &'a str,
+    search_result: &'a [Entry],
+    translations: [WordTranslations<'a>; 1],
+}
+
+#[derive(Debug, Serialize)]
+struct WordTranslations<'a> {
+    from: &'a str,
+    to: &'a str,
+    input: &'a str,
+    translations: Vec<String>,
+}
+
+impl<'a> WordAnswer<'a> {
+    pub fn new(word: &'a str, entries: &'a [Entry]) -> Self {
+        let translations = WordTranslations { from: "et", to: "en", input: word, translations: Vec::new() };
+        Self { requested_word: word, estonian_word: word, search_result: entries, translations: [translations] }
+    }
+}
+
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct Entry {
     pub word_id: u64,
     pub word_classes: Vec<Option<String>>,

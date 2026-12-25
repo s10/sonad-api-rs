@@ -1,3 +1,4 @@
+pub mod api;
 pub mod config;
 pub mod dictionary;
 pub mod ekilex;

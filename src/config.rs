@@ -1,56 +1,141 @@
-use std::net::{Ipv4Addr, SocketAddr};
+use std::net::SocketAddr;
+use std::path::PathBuf;
+use std::str::FromStr;
 
-const INTERNAL_ADDR: &str = "INTERNAL_ADDR";
+use axum_client_ip::ClientIpSource;
+use secrecy::SecretString;
 
 #[derive(Debug)]
 pub struct Config {
+    pub public_addr: SocketAddr,
     pub internal_addr: SocketAddr,
+    pub ekilex_api_key: SecretString,
+    pub cache_file: PathBuf,
+    pub cache_max_mb: u32,
+    pub audio_base_url: String,
+    pub client_ip_source: ClientIpSource,
+    pub unlimited_origins: Vec<String>,
 }
 
 #[derive(Debug, thiserror::Error)]
-#[error("{name} is not a valid address: {value:?} (expected something like 127.0.0.1:9083)")]
-pub struct InvalidAddress {
-    name: &'static str,
-    value: String,
+pub enum Error {
+    #[error("{0} is not set")]
+    Missing(&'static str),
+    #[error("{name} is not valid: {value:?} (the default is {default})")]
+    Invalid { name: &'static str, value: String, default: &'static str },
 }
 
 impl Config {
-    pub fn from_env() -> Result<Self, InvalidAddress> {
+    pub fn from_env() -> Result<Self, Error> {
         Self::from_vars(|name| std::env::var(name).ok())
     }
 
-    fn from_vars(var: impl Fn(&str) -> Option<String>) -> Result<Self, InvalidAddress> {
-        let internal_addr = match var(INTERNAL_ADDR) {
-            Some(value) => value.parse().map_err(|_| InvalidAddress { name: INTERNAL_ADDR, value })?,
-            None => (Ipv4Addr::LOCALHOST, 9083).into(),
-        };
-        Ok(Self { internal_addr })
+    fn from_vars(var: impl Fn(&str) -> Option<String>) -> Result<Self, Error> {
+        let var = |name: &str| var(name).filter(|value| !value.is_empty());
+        let text = |name, default: &str| var(name).unwrap_or_else(|| default.to_owned());
+        Ok(Self {
+            public_addr: parsed("PUBLIC_ADDR", "127.0.0.1:8083", var)?,
+            internal_addr: parsed("INTERNAL_ADDR", "127.0.0.1:9083", var)?,
+            ekilex_api_key: var("EKILEX_API_KEY").ok_or(Error::Missing("EKILEX_API_KEY"))?.into(),
+            cache_file: text("CACHE_FILE", "cache.sqlite").into(),
+            cache_max_mb: parsed("CACHE_MAX_MB", "2000", var)?,
+            audio_base_url: text("AUDIO_BASE_URL", "https://sonaveeb.ee/files/audio/"),
+            client_ip_source: parsed("CLIENT_IP_SOURCE", "ConnectInfo", var)?,
+            unlimited_origins: list(&text("UNLIMITED_ORIGINS", "")),
+        })
     }
+}
+
+fn list(text: &str) -> Vec<String> {
+    text.split(',').map(str::trim).filter(|item| !item.is_empty()).map(str::to_owned).collect()
+}
+
+fn parsed<T: FromStr>(
+    name: &'static str,
+    default: &'static str,
+    var: impl Fn(&str) -> Option<String>,
+) -> Result<T, Error> {
+    let value = var(name).unwrap_or_else(|| default.to_owned());
+    value.parse().map_err(|_| Error::Invalid { name, value, default })
 }
 
 #[cfg(test)]
 mod tests {
+    use secrecy::ExposeSecret;
+
     use super::*;
 
     #[test]
-    fn internal_address_defaults_to_this_machine_only() {
-        let config = Config::from_vars(|_| None).unwrap();
+    fn only_the_api_key_is_required() {
+        let config = config(&[("EKILEX_API_KEY", "secret")]).unwrap();
 
+        assert_eq!(config.ekilex_api_key.expose_secret(), "secret");
+        assert_eq!(config.public_addr, "127.0.0.1:8083".parse().unwrap());
         assert_eq!(config.internal_addr, "127.0.0.1:9083".parse().unwrap());
+        assert_eq!(config.cache_file, PathBuf::from("cache.sqlite"));
+        assert_eq!(config.cache_max_mb, 2000);
+        assert_eq!(config.audio_base_url, "https://sonaveeb.ee/files/audio/");
+        assert_eq!(config.client_ip_source, ClientIpSource::ConnectInfo);
+        assert_eq!(config.unlimited_origins, Vec::<String>::new());
     }
 
     #[test]
-    fn internal_address_comes_from_its_variable() {
-        let config = Config::from_vars(|name| (name == INTERNAL_ADDR).then(|| "0.0.0.0:7000".to_owned())).unwrap();
+    fn every_setting_comes_from_its_variable() {
+        let config = config(&[
+            ("EKILEX_API_KEY", "secret"),
+            ("PUBLIC_ADDR", "0.0.0.0:80"),
+            ("INTERNAL_ADDR", "0.0.0.0:81"),
+            ("CACHE_FILE", "/data/cache.sqlite"),
+            ("CACHE_MAX_MB", "50"),
+            ("AUDIO_BASE_URL", "https://audio.example/"),
+            ("CLIENT_IP_SOURCE", "XRealIp"),
+            ("UNLIMITED_ORIGINS", "https://a.example, http://localhost:3000,"),
+        ])
+        .unwrap();
 
-        assert_eq!(config.internal_addr, "0.0.0.0:7000".parse().unwrap());
+        assert_eq!(config.public_addr, "0.0.0.0:80".parse().unwrap());
+        assert_eq!(config.internal_addr, "0.0.0.0:81".parse().unwrap());
+        assert_eq!(config.cache_file, PathBuf::from("/data/cache.sqlite"));
+        assert_eq!(config.cache_max_mb, 50);
+        assert_eq!(config.audio_base_url, "https://audio.example/");
+        assert_eq!(config.client_ip_source, ClientIpSource::XRealIp);
+        assert_eq!(config.unlimited_origins, ["https://a.example", "http://localhost:3000"]);
     }
 
     #[test]
-    fn a_wrong_address_is_reported_with_its_variable_and_value() {
-        let error = Config::from_vars(|_| Some("9083".to_owned())).unwrap_err().to_string();
+    fn a_missing_or_empty_key_is_reported() {
+        for vars in [&[][..], &[("EKILEX_API_KEY", "")]] {
+            let error = config(vars).unwrap_err().to_string();
 
-        assert!(error.contains("INTERNAL_ADDR"), "{error}");
-        assert!(error.contains("\"9083\""), "{error}");
+            assert_eq!(error, "EKILEX_API_KEY is not set");
+        }
+    }
+
+    #[test]
+    fn an_empty_value_means_the_default() {
+        let vars = ["PUBLIC_ADDR", "CACHE_FILE", "CACHE_MAX_MB", "AUDIO_BASE_URL"].map(|name| (name, ""));
+
+        let config = config(&[&[("EKILEX_API_KEY", "secret")], &vars[..]].concat()).unwrap();
+
+        assert_eq!(config.public_addr, "127.0.0.1:8083".parse().unwrap());
+        assert_eq!(config.cache_file, PathBuf::from("cache.sqlite"));
+        assert_eq!(config.cache_max_mb, 2000);
+        assert_eq!(config.audio_base_url, "https://sonaveeb.ee/files/audio/");
+    }
+
+    #[test]
+    fn a_wrong_value_is_reported_with_its_variable() {
+        for name in ["PUBLIC_ADDR", "INTERNAL_ADDR", "CACHE_MAX_MB", "CLIENT_IP_SOURCE"] {
+            let error = config(&[("EKILEX_API_KEY", "secret"), (name, "wrong")]).unwrap_err().to_string();
+
+            assert!(error.starts_with(&format!("{name} is not valid: \"wrong\"")), "{error}");
+        }
+    }
+
+    fn config(vars: &[(&str, &str)]) -> Result<Config, Error> {
+        Config::from_vars(|name| {
+            let (_, value) = vars.iter().find(|(var, _)| *var == name)?;
+            Some((*value).to_owned())
+        })
     }
 }
