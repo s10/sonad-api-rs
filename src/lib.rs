@@ -1,4 +1,5 @@
 pub mod config;
+pub mod dictionary;
 pub mod ekilex;
 pub mod http;
 pub mod map;

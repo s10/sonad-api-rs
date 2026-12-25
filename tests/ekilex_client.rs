@@ -40,6 +40,17 @@ async fn a_temporary_failure_is_tried_once_more() {
 }
 
 #[tokio::test]
+async fn a_refused_connection_is_named_in_the_error() {
+    let unused_port = TcpListener::bind("127.0.0.1:0").await.unwrap().local_addr().unwrap();
+    let base_url = format!("http://{unused_port}/api/").parse().unwrap();
+    let client = Client::new(base_url, &API_KEY.into(), Duration::from_secs(5)).unwrap();
+
+    let error = client.fetch(&search("maja")).await.unwrap_err().to_string();
+
+    assert!(error.contains("Connection refused"), "{error}");
+}
+
+#[tokio::test]
 async fn a_lost_connection_is_tried_once_more() {
     let ekilex = TcpListener::bind("127.0.0.1:0").await.unwrap();
     let base_url = format!("http://{}/api/", ekilex.local_addr().unwrap()).parse().unwrap();

@@ -18,6 +18,8 @@ pub struct WordForm {
     pub code: String,
     pub morph_value: String,
     pub value: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub audio_url: Option<String>,
 }
 
 #[derive(Debug, Serialize)]

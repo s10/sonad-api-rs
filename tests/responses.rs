@@ -4,7 +4,7 @@ use sonad_api::ekilex::{Client, Error};
 use sonad_api::responses::Responses;
 use sonad_api::store::Store;
 use tempfile::TempDir;
-use wiremock::matchers::{method, path};
+use wiremock::matchers::{method, path, path_regex};
 use wiremock::{Mock, MockServer, ResponseTemplate};
 
 const ONE_WORD: &str = r#"{"words": [{"wordId": 1}]}"#;
@@ -58,12 +58,17 @@ async fn a_failure_without_a_stored_response_is_an_error() {
 }
 
 #[tokio::test]
-async fn an_empty_search_is_not_stored() {
+async fn empty_lists_are_not_stored() {
     let setup = Setup::new(WEEK).await;
-    ekilex_answers(json(NO_WORDS)).expect(2).mount(&setup.ekilex).await;
+    let search = Mock::given(path("/word/search/maja/eki")).respond_with(json(NO_WORDS));
+    search.expect(2).mount(&setup.ekilex).await;
+    let paradigms = Mock::given(path("/paradigm/details/1")).respond_with(json("[]"));
+    paradigms.expect(2).mount(&setup.ekilex).await;
 
-    setup.responses.search("maja").await.unwrap();
-    setup.responses.search("maja").await.unwrap();
+    for _ in 0..2 {
+        setup.responses.search("maja").await.unwrap();
+        setup.responses.paradigms(1).await.unwrap();
+    }
 }
 
 #[tokio::test]
@@ -91,6 +96,58 @@ async fn paradigms_carry_the_audio_files() {
     let forms = &paradigms[0].paradigm_forms;
     assert_eq!((forms[0].form_id, forms[0].audio_file.as_deref()), (7, Some("h_10753.mp3")));
     assert_eq!((forms[1].form_id, forms[1].audio_file.as_deref()), (8, None));
+}
+
+#[tokio::test]
+async fn an_old_response_is_used_when_ekilex_is_slow() {
+    let setup = Setup::new(Duration::ZERO).await;
+    ekilex_answers(json(ONE_WORD)).up_to_n_times(1).mount(&setup.ekilex).await;
+    ekilex_answers(json(OTHER_WORD).set_delay(Duration::from_secs(4))).mount(&setup.ekilex).await;
+    setup.responses.search("maja").await.unwrap();
+    let start = Instant::now();
+
+    let second = setup.responses.search("maja").await.unwrap();
+
+    assert_eq!(second.words[0].word_id, 1);
+    assert!(start.elapsed() < Duration::from_secs(3), "{:?}", start.elapsed());
+}
+
+#[tokio::test]
+async fn slow_audio_files_are_not_waited_for() {
+    let setup = Setup::new(WEEK).await;
+    ekilex_answers(json("[]").set_delay(Duration::from_secs(4))).mount(&setup.ekilex).await;
+    let start = Instant::now();
+
+    let error = setup.responses.paradigms(1).await.unwrap_err();
+
+    assert!(matches!(error, Error::Timeout), "{error}");
+    assert!(start.elapsed() < Duration::from_secs(3), "{:?}", start.elapsed());
+}
+
+#[tokio::test]
+async fn waiting_for_other_calls_does_not_use_up_the_time_for_audio_files() {
+    let setup = Setup::new(WEEK).await;
+    let answer_time = Duration::from_millis(1200);
+    let search = json(ONE_WORD).set_delay(answer_time);
+    Mock::given(path_regex("^/word/search/")).respond_with(search).mount(&setup.ekilex).await;
+    let paradigms = json("[]").set_delay(answer_time);
+    Mock::given(path("/paradigm/details/1")).respond_with(paradigms).mount(&setup.ekilex).await;
+    let words: Vec<_> = (0..8).map(|number| format!("word{number}")).collect();
+    let searches = futures_util::future::join_all(words.iter().map(|word| setup.responses.search(word)));
+
+    let (_, paradigms) = tokio::join!(searches, setup.responses.paradigms(1));
+
+    paradigms.unwrap();
+}
+
+#[tokio::test]
+async fn an_empty_answer_to_a_search_is_an_error() {
+    let setup = Setup::new(WEEK).await;
+    ekilex_answers(ResponseTemplate::new(200)).mount(&setup.ekilex).await;
+
+    let error = setup.responses.search("maja").await.unwrap_err();
+
+    assert!(matches!(error, Error::Format(_)), "{error}");
 }
 
 #[tokio::test]
