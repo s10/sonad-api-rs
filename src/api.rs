@@ -20,6 +20,7 @@ use tower_http::cors::CorsLayer;
 use crate::dictionary::{Dictionary, LookupError};
 use crate::etymology::Etymology;
 use crate::mcp;
+use crate::metrics::{Metrics, measure_request};
 use crate::model::WordAnswer;
 use crate::table;
 use crate::translate::Language;
@@ -45,6 +46,7 @@ pub fn router(
     mcp: mcp::Service,
     client_ip_source: ClientIpSource,
     unlimited_origins: Vec<String>,
+    metrics: Arc<Metrics>,
 ) -> Router {
     let etymology_routes = Router::new()
         .route("/v2/etymology/{word}", get(word_etymology))
@@ -63,6 +65,7 @@ pub fn router(
         .fallback(async || Error::new(StatusCode::NOT_FOUND, "There is nothing at this address"))
         .method_not_allowed_fallback(async || Error::new(StatusCode::METHOD_NOT_ALLOWED, "Use GET for this address"))
         .layer(middleware::from_fn_with_state(RequestLimit::new(unlimited_origins), limit_requests))
+        .layer(middleware::from_fn_with_state(metrics, measure_request))
         .layer(client_ip_source.into_extension())
         .layer(CorsLayer::permissive())
 }

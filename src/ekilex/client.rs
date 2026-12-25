@@ -1,7 +1,7 @@
 use std::time::Duration;
 
-use reqwest::Url;
 use reqwest::header::{HeaderMap, HeaderName, HeaderValue, InvalidHeaderValue};
+use reqwest::{StatusCode, Url};
 use secrecy::{ExposeSecret, SecretString};
 
 use crate::download::{self, Download};
@@ -34,6 +34,13 @@ pub fn api_key_header(api_key: &SecretString) -> Result<HeaderMap, Error> {
     let mut api_key = HeaderValue::from_str(api_key.expose_secret())?;
     api_key.set_sensitive(true);
     Ok(HeaderMap::from_iter([(API_KEY_HEADER, api_key)]))
+}
+
+impl Error {
+    /// Ekilex works, but does not accept the word.
+    pub fn is_refused_word(&self) -> bool {
+        matches!(self, Self::Download(download::Error::Status(StatusCode::BAD_REQUEST)))
+    }
 }
 
 impl Client {

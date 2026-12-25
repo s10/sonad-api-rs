@@ -11,6 +11,7 @@ use sonad_api::dictionary::Dictionary;
 use sonad_api::download::HttpDownload;
 use sonad_api::ekilex::Client;
 use sonad_api::etymology::Etymology;
+use sonad_api::metrics::Metrics;
 use sonad_api::responses::Responses;
 use sonad_api::store::SqliteStore;
 use sonad_api::{api, http, mcp};
@@ -24,19 +25,24 @@ pub const MCP_ORIGIN: &str = "https://mcp.example";
 
 pub struct Setup {
     pub ekilex: MockServer,
+    pub metrics: Arc<Metrics>,
     folder: TempDir,
 }
 
 impl Setup {
     pub async fn new() -> Self {
-        Self { ekilex: MockServer::start().await, folder: tempfile::tempdir().unwrap() }
+        Self {
+            ekilex: MockServer::start().await,
+            metrics: Arc::new(Metrics::default()),
+            folder: tempfile::tempdir().unwrap(),
+        }
     }
 
     /// Every dictionary of one setup uses the same cache file.
     pub fn dictionary(&self) -> Dictionary {
         let client = Client::new(self.ekilex.uri().parse().unwrap(), download());
         let store = SqliteStore::open(&self.folder.path().join("cache.sqlite"), 10).unwrap();
-        let responses = Responses::new(client, store, Duration::ZERO);
+        let responses = Responses::new(client, store, Duration::ZERO, self.metrics.clone());
         Dictionary::new(responses, "https://audio.example/".to_owned())
     }
 
@@ -102,7 +108,14 @@ impl Api {
         let dictionary = Arc::new(setup.dictionary());
         let etymology = Arc::new(setup.etymology());
         let mcp = mcp::service(dictionary.clone(), etymology.clone(), &["127.0.0.1".into()], mcp_origins);
-        let router = api::router(dictionary, etymology, mcp, client_ip_source, vec![UNLIMITED_ORIGIN.to_owned()]);
+        let router = api::router(
+            dictionary,
+            etymology,
+            mcp,
+            client_ip_source,
+            vec![UNLIMITED_ORIGIN.to_owned()],
+            setup.metrics.clone(),
+        );
         tokio::spawn(http::serve(listener, router, pending(), Duration::ZERO));
         Self { base_url, client: reqwest::Client::new() }
     }
