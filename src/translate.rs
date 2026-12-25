@@ -1,12 +1,9 @@
-use std::collections::HashMap;
-use std::sync::LazyLock;
+use std::cmp::Ordering;
 
 use crate::dictionary::is_searchable;
 
-type WordList = HashMap<&'static str, &'static str>;
-
-static FROM_ENGLISH: LazyLock<WordList> = LazyLock::new(|| word_list(include_str!("../data/en-et.tsv")));
-static FROM_ESTONIAN: LazyLock<WordList> = LazyLock::new(|| word_list(include_str!("../data/et-en.tsv")));
+static FROM_ENGLISH: &str = include_str!("../data/en-et.tsv");
+static FROM_ESTONIAN: &str = include_str!("../data/et-en.tsv");
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Language {
@@ -17,10 +14,10 @@ pub enum Language {
 /// Translations between Estonian and English, from the language of the word to the other one.
 pub fn translations(word: &str, language: Language) -> Vec<&'static str> {
     let list = match language {
-        Language::Estonian => &FROM_ESTONIAN,
-        Language::English => &FROM_ENGLISH,
+        Language::Estonian => FROM_ESTONIAN,
+        Language::English => FROM_ENGLISH,
     };
-    list.get(word).into_iter().flat_map(|translations| translations.split('\t')).collect()
+    find(list, word).into_iter().flat_map(|translations| translations.split('\t')).collect()
 }
 
 /// The Estonian word to look up for an English word with these translations.
@@ -33,8 +30,22 @@ pub fn estonian_word(translations: &[&str]) -> Option<String> {
     })
 }
 
-fn word_list(lines: &'static str) -> WordList {
-    lines.lines().filter_map(|line| line.split_once('\t')).collect()
+/// Halves the list until the line of the word is left. The lines have to be sorted by the bytes of their word.
+fn find(list: &'static str, word: &str) -> Option<&'static str> {
+    let (mut low, mut high) = (0, list.len());
+    while low < high {
+        let middle = low.midpoint(high);
+        let newline_before = list.as_bytes()[..middle].iter().rposition(|&byte| byte == b'\n');
+        let start = newline_before.map_or(0, |newline| newline + 1);
+        let end = start + list[start..].find('\n')?;
+        let (line_word, translations) = list[start..end].trim_end().split_once('\t')?;
+        match word.cmp(line_word) {
+            Ordering::Less => high = start,
+            Ordering::Equal => return Some(translations),
+            Ordering::Greater => low = end + 1,
+        }
+    }
+    None
 }
 
 #[cfg(test)]
@@ -47,6 +58,21 @@ mod tests {
         assert_eq!(translations("house", Language::English), house);
         let maja = ["building", "full house (pokkeris)", "gaff", "house"];
         assert_eq!(translations("maja", Language::Estonian), maja);
+    }
+
+    #[test]
+    fn every_word_of_the_lists_is_found() {
+        for list in [FROM_ENGLISH, FROM_ESTONIAN] {
+            for line in list.lines() {
+                let (word, translations) = line.split_once('\t').unwrap();
+                assert_eq!(find(list, word), Some(translations), "{word}");
+            }
+        }
+    }
+
+    #[test]
+    fn windows_line_ends_are_not_part_of_a_translation() {
+        assert_eq!(find("koer\tdog\r\nmaja\tbuilding\thouse\r\n", "maja"), Some("building\thouse"));
     }
 
     #[test]
