@@ -19,6 +19,7 @@ use tower_http::cors::CorsLayer;
 
 use crate::dictionary::{Dictionary, LookupError};
 use crate::etymology::Etymology;
+use crate::mcp;
 use crate::model::WordAnswer;
 use crate::table;
 use crate::translate::Language;
@@ -39,23 +40,26 @@ struct Error {
 }
 
 pub fn router(
-    dictionary: Dictionary,
-    etymology: Etymology,
+    dictionary: Arc<Dictionary>,
+    etymology: Arc<Etymology>,
+    mcp: mcp::Service,
     client_ip_source: ClientIpSource,
     unlimited_origins: Vec<String>,
 ) -> Router {
     let etymology_routes = Router::new()
         .route("/v2/etymology/{word}", get(word_etymology))
         .route("/v2/etymology/{word}/", get(word_etymology))
-        .with_state(Arc::new(etymology));
+        .with_state(etymology);
 
     Router::new()
         .route("/v2/{word}", get(word_answer))
         .route("/v2/{word}/", get(word_answer))
         .route("/v2/ascii/{word}", get(word_table))
         .route("/v2/ascii/{word}/", get(word_table))
-        .with_state(Arc::new(dictionary))
+        .with_state(dictionary)
         .merge(etymology_routes)
+        .route_service("/mcp", mcp.clone())
+        .route_service("/mcp/", mcp)
         .fallback(async || Error::new(StatusCode::NOT_FOUND, "There is nothing at this address"))
         .method_not_allowed_fallback(async || Error::new(StatusCode::METHOD_NOT_ALLOWED, "Use GET for this address"))
         .layer(middleware::from_fn_with_state(RequestLimit::new(unlimited_origins), limit_requests))

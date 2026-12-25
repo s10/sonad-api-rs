@@ -1,17 +1,12 @@
-use std::future::pending;
 use std::time::Duration;
 
 use axum_client_ip::ClientIpSource;
 use reqwest::{Method, Response, StatusCode};
 use serde_json::{Value, json};
-use sonad_api::{api, http};
-use tokio::net::TcpListener;
 use wiremock::matchers::{any, path, query_param};
 use wiremock::{Mock, ResponseTemplate};
 
-use crate::setup::{Setup, ok, recorded};
-
-const UNLIMITED_ORIGIN: &str = "https://unlimited.example";
+use crate::setup::{Api, Setup, UNLIMITED_ORIGIN, json_body, ok, recorded};
 
 #[tokio::test]
 async fn a_word_has_the_same_json_as_in_typescript() {
@@ -336,32 +331,4 @@ async fn assert_is_error(response: Response, status: u16) {
     let body = json_body(response).await;
     assert_eq!(body["status"], status, "{url}");
     assert_ne!(body["message"].as_str().unwrap(), "", "{url}");
-}
-
-async fn json_body(response: Response) -> Value {
-    serde_json::from_slice(&response.bytes().await.unwrap()).unwrap()
-}
-
-struct Api {
-    base_url: String,
-    client: reqwest::Client,
-}
-
-impl Api {
-    async fn start(setup: &Setup, client_ip_source: ClientIpSource) -> Self {
-        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
-        let base_url = format!("http://{}", listener.local_addr().unwrap());
-        let router =
-            api::router(setup.dictionary(), setup.etymology(), client_ip_source, vec![UNLIMITED_ORIGIN.to_owned()]);
-        tokio::spawn(http::serve(listener, router, pending(), Duration::ZERO));
-        Self { base_url, client: reqwest::Client::new() }
-    }
-
-    fn request(&self, method: Method, path: &str) -> reqwest::RequestBuilder {
-        self.client.request(method, format!("{}{path}", self.base_url))
-    }
-
-    async fn get(&self, path: &str) -> Response {
-        self.request(Method::GET, path).send().await.unwrap()
-    }
 }

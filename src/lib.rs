@@ -6,6 +6,7 @@ pub mod ekilex;
 pub mod etymology;
 pub mod http;
 pub mod map;
+pub mod mcp;
 pub mod model;
 pub mod responses;
 pub mod store;

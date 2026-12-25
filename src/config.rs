@@ -15,6 +15,8 @@ pub struct Config {
     pub audio_base_url: String,
     pub client_ip_source: ClientIpSource,
     pub unlimited_origins: Vec<String>,
+    pub mcp_allowed_hosts: Vec<String>,
+    pub mcp_allowed_origins: Vec<String>,
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -42,12 +44,24 @@ impl Config {
             audio_base_url: text("AUDIO_BASE_URL", "https://sonaveeb.ee/files/audio/"),
             client_ip_source: parsed("CLIENT_IP_SOURCE", "ConnectInfo", var)?,
             unlimited_origins: list(&text("UNLIMITED_ORIGINS", "")),
+            mcp_allowed_hosts: filled_list("MCP_ALLOWED_HOSTS", "localhost,127.0.0.1,::1", var)?,
+            mcp_allowed_origins: list(&text("MCP_ALLOWED_ORIGINS", "")),
         })
     }
 }
 
 fn list(text: &str) -> Vec<String> {
     text.split(',').map(str::trim).filter(|item| !item.is_empty()).map(str::to_owned).collect()
+}
+
+fn filled_list(
+    name: &'static str,
+    default: &'static str,
+    var: impl Fn(&str) -> Option<String>,
+) -> Result<Vec<String>, Error> {
+    let value = var(name).unwrap_or_else(|| default.to_owned());
+    let items = list(&value);
+    if items.is_empty() { Err(Error::Invalid { name, value, default }) } else { Ok(items) }
 }
 
 fn parsed<T: FromStr>(
@@ -77,6 +91,8 @@ mod tests {
         assert_eq!(config.audio_base_url, "https://sonaveeb.ee/files/audio/");
         assert_eq!(config.client_ip_source, ClientIpSource::ConnectInfo);
         assert_eq!(config.unlimited_origins, Vec::<String>::new());
+        assert_eq!(config.mcp_allowed_hosts, ["localhost", "127.0.0.1", "::1"]);
+        assert_eq!(config.mcp_allowed_origins, Vec::<String>::new());
     }
 
     #[test]
@@ -90,6 +106,8 @@ mod tests {
             ("AUDIO_BASE_URL", "https://audio.example/"),
             ("CLIENT_IP_SOURCE", "XRealIp"),
             ("UNLIMITED_ORIGINS", "https://a.example, http://localhost:3000,"),
+            ("MCP_ALLOWED_HOSTS", "api.example,localhost"),
+            ("MCP_ALLOWED_ORIGINS", "https://b.example"),
         ])
         .unwrap();
 
@@ -100,6 +118,8 @@ mod tests {
         assert_eq!(config.audio_base_url, "https://audio.example/");
         assert_eq!(config.client_ip_source, ClientIpSource::XRealIp);
         assert_eq!(config.unlimited_origins, ["https://a.example", "http://localhost:3000"]);
+        assert_eq!(config.mcp_allowed_hosts, ["api.example", "localhost"]);
+        assert_eq!(config.mcp_allowed_origins, ["https://b.example"]);
     }
 
     #[test]
@@ -130,6 +150,13 @@ mod tests {
 
             assert!(error.starts_with(&format!("{name} is not valid: \"wrong\"")), "{error}");
         }
+    }
+
+    #[test]
+    fn a_host_list_without_a_host_is_reported() {
+        let error = config(&[("EKILEX_API_KEY", "secret"), ("MCP_ALLOWED_HOSTS", " ,")]).unwrap_err().to_string();
+
+        assert!(error.starts_with("MCP_ALLOWED_HOSTS is not valid"), "{error}");
     }
 
     fn config(vars: &[(&str, &str)]) -> Result<Config, Error> {

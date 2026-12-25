@@ -2,7 +2,7 @@
 
 An Estonian dictionary API and MCP server on top of [Ekilex](https://ekilex.ee), the dictionary system of the Institute of the Estonian Language (EKI). It is a Rust rewrite of the v2 API of [NoorKaru/sonad-api](https://github.com/NoorKaru/sonad-api).
 
-The rewrite is in progress. The MCP server is not there yet.
+The rewrite is in progress, and there is no release yet.
 
 | Address | Answer |
 |---|---|
@@ -10,6 +10,7 @@ The rewrite is in progress. The MCP server is not there yet.
 | `/v2/{word}?lg=en` | the same for an English word |
 | `/v2/ascii/{word}` | the main facts as a text table, also with `?lg=en` |
 | `/v2/etymology/{word}` | the origin of an Estonian word as JSON |
+| `/mcp` | an MCP server, so that language models can use the dictionary |
 
 ## Run
 
@@ -23,7 +24,13 @@ curl http://127.0.0.1:8083/v2/ascii/maja
 curl http://127.0.0.1:8083/v2/etymology/maja
 ```
 
-Or in a container:
+To use the dictionary in Claude Code:
+
+```sh
+claude mcp add --transport http estonian http://127.0.0.1:8083/mcp
+```
+
+Or run the server in a container:
 
 ```sh
 docker build -t sonad-api .
@@ -32,7 +39,7 @@ docker run --rm -e EKILEX_API_KEY=<key> -p 127.0.0.1:8083:8083 -v sonad-api-cach
 
 The responses of Ekilex are kept in a SQLite file, in the container under `/data`. The server uses a response for 7 days and then asks Ekilex again. If Ekilex is down, it uses the old response.
 
-On the internet, run the server behind a proxy, and set `CLIENT_IP_SOURCE` to the header in which the proxy sends the client address. Without that setting, all users of the proxy share one limit of 60 requests per minute.
+On the internet, run the server behind a proxy, and set `CLIENT_IP_SOURCE` to the header in which the proxy sends the client address. Without that setting, all users of the proxy share one limit of 60 requests per minute. For MCP, also set `MCP_ALLOWED_HOSTS` to the host name of the server, and let the proxy pass on the original `Host` header. `/mcp` refuses all other host names.
 
 Settings come from environment variables. `.env.example` lists them; the server does not read `.env` files itself.
 
