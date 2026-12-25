@@ -8,6 +8,7 @@ use scraper::{ElementRef, Html, Selector};
 use serde::Serialize;
 
 use crate::dictionary::{LookupError, is_searchable};
+use crate::download::{self, Download, TIME_LIMIT};
 
 const CACHE_TIME: Duration = Duration::from_hours(24);
 const MAX_CACHED_WORDS: u64 = 1000;
@@ -25,8 +26,8 @@ static LINK: LazyLock<Selector> = LazyLock::new(|| selector("a"));
 
 /// The etymological dictionary in the archive of EKI, which has only web pages.
 pub struct Etymology {
-    http: reqwest::Client,
     url: Url,
+    download: Box<dyn Download>,
     cache: Cache<String, Arc<Vec<Origin>>>,
 }
 
@@ -50,10 +51,9 @@ pub struct Cognate {
 }
 
 impl Etymology {
-    pub fn new(url: Url, timeout: Duration) -> Result<Self, reqwest::Error> {
-        let http = reqwest::Client::builder().timeout(timeout).build()?;
+    pub fn new(url: Url, download: impl Download + 'static) -> Self {
         let cache = Cache::builder().time_to_live(CACHE_TIME).max_capacity(MAX_CACHED_WORDS).build();
-        Ok(Self { http, url, cache })
+        Self { url, download: Box::new(download), cache }
     }
 
     pub async fn lookup(&self, word: &str) -> Result<Arc<Vec<Origin>>, LookupError> {
@@ -67,7 +67,7 @@ impl Etymology {
     async fn origins(&self, word: &str) -> Result<Vec<Origin>, LookupError> {
         let page = self.page(word).await.map_err(|error| {
             tracing::warn!(word, %error, "no etymology page");
-            if error.is_timeout() { LookupError::Timeout } else { LookupError::Unavailable }
+            LookupError::from(&error)
         })?;
         origins(&page, word).ok_or_else(|| {
             tracing::warn!(word, "an etymology page has an unknown format");
@@ -75,10 +75,11 @@ impl Etymology {
         })
     }
 
-    async fn page(&self, word: &str) -> Result<String, reqwest::Error> {
+    async fn page(&self, word: &str) -> Result<String, download::Error> {
         let mut url = self.url.clone();
         url.query_pairs_mut().extend_pairs([("Q", word), ("F", "M"), ("C06", "et")]);
-        self.http.get(url).send().await?.error_for_status()?.text().await
+        let body = self.download.get(url, TIME_LIMIT).await?;
+        Ok(String::from_utf8_lossy(&body).into_owned())
     }
 }
 

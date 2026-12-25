@@ -6,6 +6,7 @@ use moka::future::Cache;
 use reqwest::StatusCode;
 use serde::Serialize;
 
+use crate::download;
 use crate::ekilex;
 use crate::map::{self, AudioUrls};
 use crate::model::{Entry, WordAnswer, WordTranslations};
@@ -101,9 +102,18 @@ impl Dictionary {
 impl From<&ekilex::Error> for LookupError {
     fn from(error: &ekilex::Error) -> Self {
         match error {
-            &ekilex::Error::Status(StatusCode::BAD_REQUEST) => Self::InvalidWord,
-            ekilex::Error::Timeout => Self::Timeout,
-            _ => Self::Unavailable,
+            &ekilex::Error::Download(download::Error::Status(StatusCode::BAD_REQUEST)) => Self::InvalidWord,
+            ekilex::Error::Download(error) => error.into(),
+            ekilex::Error::ApiKey(_) | ekilex::Error::Format(_) => Self::Unavailable,
+        }
+    }
+}
+
+impl From<&download::Error> for LookupError {
+    fn from(error: &download::Error) -> Self {
+        match error {
+            download::Error::Timeout => Self::Timeout,
+            download::Error::Status(_) | download::Error::Request(_) => Self::Unavailable,
         }
     }
 }

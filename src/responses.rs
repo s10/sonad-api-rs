@@ -1,28 +1,24 @@
 use std::time::Duration;
 
 use serde::de::DeserializeOwned;
-use tokio::sync::Semaphore;
-use tokio::time::timeout;
 
+use crate::download::TIME_LIMIT;
 use crate::ekilex::wire::{ParadigmDetails, Search, WordDetails};
 use crate::ekilex::{Client, Error, Request};
 use crate::store::Store;
 
-const MAX_CALLS_AT_ONCE: usize = 8;
-const CALL_LIMIT: Duration = Duration::from_secs(7);
-const OPTIONAL_CALL_LIMIT: Duration = Duration::from_secs(2);
+const OPTIONAL_TIME_LIMIT: Duration = Duration::from_secs(2);
 
 /// Answers from the store while they are fresh, and from Ekilex otherwise.
 pub struct Responses {
     client: Client,
-    store: Store,
+    store: Box<dyn Store>,
     fresh_for: Duration,
-    calls: Semaphore,
 }
 
 impl Responses {
-    pub fn new(client: Client, store: Store, fresh_for: Duration) -> Self {
-        Self { client, store, fresh_for, calls: Semaphore::new(MAX_CALLS_AT_ONCE) }
+    pub fn new(client: Client, store: impl Store + 'static, fresh_for: Duration) -> Self {
+        Self { client, store: Box::new(store), fresh_for }
     }
 
     pub async fn search(&self, word: &str) -> Result<Search, Error> {
@@ -51,7 +47,7 @@ impl Responses {
             stored => stored,
         };
         let is_optional = old.is_some() || matches!(request, Request::Paradigms(_));
-        let limit = if is_optional { OPTIONAL_CALL_LIMIT } else { CALL_LIMIT };
+        let limit = if is_optional { OPTIONAL_TIME_LIMIT } else { TIME_LIMIT };
         match (self.fetch(request, limit, worth_storing).await, old) {
             (Err(error), Some((response, _))) => {
                 tracing::warn!(path, %error, "Ekilex failed, using an old response");
@@ -84,7 +80,7 @@ impl Responses {
         limit: Duration,
         worth_storing: impl Fn(&T) -> bool,
     ) -> Result<Option<T>, Error> {
-        let body = self.call(request, limit).await?;
+        let body = self.client.fetch(request, limit).await?;
         let word_does_not_exist = body.is_empty() && matches!(request, Request::WordDetails(_));
         if word_does_not_exist {
             return Ok(None);
@@ -96,13 +92,5 @@ impl Responses {
             tracing::warn!(path = request.path(), %error, "could not store a response");
         }
         Ok(Some(response))
-    }
-
-    async fn call(&self, request: &Request, limit: Duration) -> Result<Vec<u8>, Error> {
-        let answer = async {
-            let _permit = self.calls.acquire().await;
-            timeout(limit, self.client.fetch(request)).await
-        };
-        timeout(CALL_LIMIT, answer).await.flatten().unwrap_or(Err(Error::Timeout))
     }
 }

@@ -171,6 +171,20 @@ async fn etymology_is_read_from_the_page_of_eki() {
 }
 
 #[tokio::test]
+async fn etymology_follows_a_redirect_of_the_archive() {
+    let setup = Setup::new().await;
+    let page = ResponseTemplate::new(200).set_body_raw(include_str!("etymology.html"), "text/html");
+    let redirect = ResponseTemplate::new(302).insert_header("location", "/moved");
+    Mock::given(path("/ety")).respond_with(redirect).mount(&setup.ekilex).await;
+    Mock::given(path("/moved")).respond_with(page).mount(&setup.ekilex).await;
+    let api = Api::start(&setup, ClientIpSource::ConnectInfo).await;
+
+    let response = api.get("/v2/etymology/n%C3%A4idis").await;
+
+    assert_eq!(response.status(), StatusCode::OK);
+}
+
+#[tokio::test]
 async fn a_word_without_etymology_is_not_found() {
     let nothing_found = r#"<P class="inf">P&auml;ring ei andnud tulemusi!</P>"#;
     let similar_words = include_str!("etymology.html");
@@ -192,6 +206,7 @@ async fn a_word_without_etymology_is_not_found() {
 async fn a_failure_of_the_etymology_archive_is_reported() {
     for (answer, status) in [
         (ResponseTemplate::new(503), 502),
+        (ResponseTemplate::new(400), 502),
         (ResponseTemplate::new(200).set_body_raw("<h1>Internal error</h1>", "text/html"), 502),
         (ResponseTemplate::new(200).set_delay(Duration::from_secs(5)), 504),
     ] {
