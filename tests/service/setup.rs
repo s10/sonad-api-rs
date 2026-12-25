@@ -4,6 +4,7 @@ use std::time::Duration;
 use serde_json::{Value, json};
 use sonad_api::dictionary::Dictionary;
 use sonad_api::ekilex::Client;
+use sonad_api::etymology::Etymology;
 use sonad_api::responses::Responses;
 use sonad_api::store::Store;
 use tempfile::TempDir;
@@ -27,6 +28,10 @@ impl Setup {
         let store = Store::open(&self.folder.path().join("cache.sqlite"), 10).unwrap();
         let responses = Responses::new(client, store, Duration::ZERO);
         Dictionary::new(responses, "https://audio.example/".to_owned())
+    }
+
+    pub fn etymology(&self) -> Etymology {
+        Etymology::new(format!("{}/ety", self.ekilex.uri()).parse().unwrap(), Duration::from_millis(500)).unwrap()
     }
 
     pub async fn recorded_word(&self, name: &str) {

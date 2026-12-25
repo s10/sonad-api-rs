@@ -18,8 +18,10 @@ use serde_json::json;
 use tower_http::cors::CorsLayer;
 
 use crate::dictionary::{Dictionary, LookupError};
-use crate::model::{WordAnswer, WordTranslations};
-use crate::translate::{self, Language};
+use crate::etymology::Etymology;
+use crate::model::WordAnswer;
+use crate::table;
+use crate::translate::Language;
 
 const REQUESTS_PER_MINUTE: u32 = 60;
 const MAX_COUNTED_ADDRESSES: u64 = 100_000;
@@ -36,11 +38,24 @@ struct Error {
     message: String,
 }
 
-pub fn router(dictionary: Arc<Dictionary>, client_ip_source: ClientIpSource, unlimited_origins: Vec<String>) -> Router {
+pub fn router(
+    dictionary: Dictionary,
+    etymology: Etymology,
+    client_ip_source: ClientIpSource,
+    unlimited_origins: Vec<String>,
+) -> Router {
+    let etymology_routes = Router::new()
+        .route("/v2/etymology/{word}", get(word_etymology))
+        .route("/v2/etymology/{word}/", get(word_etymology))
+        .with_state(Arc::new(etymology));
+
     Router::new()
-        .route("/v2/{word}", get(word))
-        .route("/v2/{word}/", get(word))
-        .with_state(dictionary)
+        .route("/v2/{word}", get(word_answer))
+        .route("/v2/{word}/", get(word_answer))
+        .route("/v2/ascii/{word}", get(word_table))
+        .route("/v2/ascii/{word}/", get(word_table))
+        .with_state(Arc::new(dictionary))
+        .merge(etymology_routes)
         .fallback(async || Error::new(StatusCode::NOT_FOUND, "There is nothing at this address"))
         .method_not_allowed_fallback(async || Error::new(StatusCode::METHOD_NOT_ALLOWED, "Use GET for this address"))
         .layer(middleware::from_fn_with_state(RequestLimit::new(unlimited_origins), limit_requests))
@@ -48,36 +63,45 @@ pub fn router(dictionary: Arc<Dictionary>, client_ip_source: ClientIpSource, unl
         .layer(CorsLayer::permissive())
 }
 
-async fn word(
+async fn word_answer(
     State(dictionary): State<Arc<Dictionary>>,
     word: Result<Path<String>, PathRejection>,
     Query(parameters): Query<HashMap<String, String>>,
+) -> Result<Json<WordAnswer>, Error> {
+    let Path(word) = word?;
+    Ok(Json(dictionary.answer(&word, language(&parameters)).await?))
+}
+
+async fn word_table(
+    State(dictionary): State<Arc<Dictionary>>,
+    word: Result<Path<String>, PathRejection>,
+    Query(parameters): Query<HashMap<String, String>>,
+) -> Result<String, Error> {
+    let Path(word) = word?;
+    match dictionary.answer(&word, language(&parameters)).await {
+        Ok(answer) if !answer.search_result.is_empty() => Ok(table::text(&answer)),
+        Ok(_) | Err(LookupError::NoTranslation(_)) => Ok("no ascii for you!\n".to_owned()),
+        Err(error) => Err(error.into()),
+    }
+}
+
+async fn word_etymology(
+    State(etymology): State<Arc<Etymology>>,
+    word: Result<Path<String>, PathRejection>,
 ) -> Result<Response, Error> {
-    let Path(word) = word.map_err(|_| LookupError::InvalidWord)?;
-    let language = match parameters.get("lg").map(String::as_str) {
+    let Path(word) = word?;
+    let origins = etymology.lookup(&word).await?;
+    if origins.is_empty() {
+        return Err(Error::new(StatusCode::NOT_FOUND, format!("No etymology found for \"{word}\"")));
+    }
+    Ok(Json(&*origins).into_response())
+}
+
+fn language(parameters: &HashMap<String, String>) -> Language {
+    match parameters.get("lg").map(String::as_str) {
         Some("en") => Language::English,
         _ => Language::Estonian,
-    };
-    let translations = translate::translations(&word, language);
-    let estonian_word = match language {
-        Language::Estonian => Some(word.clone()),
-        Language::English if translations.is_empty() => {
-            return Err(Error::new(StatusCode::BAD_REQUEST, format!("No Translation found for {word}")));
-        }
-        Language::English => translate::estonian_word(&translations),
-    };
-    let entries = match &estonian_word {
-        Some(estonian_word) => dictionary.lookup(estonian_word).await?,
-        None => Arc::default(),
-    };
-
-    let answer = WordAnswer {
-        requested_word: &word,
-        estonian_word: estonian_word.as_deref().unwrap_or_default(),
-        search_result: &entries,
-        translations: [WordTranslations::new(&word, language, translations)],
-    };
-    Ok(Json(answer).into_response())
+    }
 }
 
 async fn limit_requests(
@@ -124,10 +148,16 @@ impl Error {
     }
 }
 
+impl From<PathRejection> for Error {
+    fn from(_: PathRejection) -> Self {
+        LookupError::InvalidWord.into()
+    }
+}
+
 impl From<LookupError> for Error {
     fn from(error: LookupError) -> Self {
         let status = match error {
-            LookupError::InvalidWord => StatusCode::BAD_REQUEST,
+            LookupError::InvalidWord | LookupError::NoTranslation(_) => StatusCode::BAD_REQUEST,
             LookupError::Unavailable => StatusCode::BAD_GATEWAY,
             LookupError::Timeout => StatusCode::GATEWAY_TIMEOUT,
         };
