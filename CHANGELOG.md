@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - The cache file is in `~/.local/share/sonad-api-rs` by default, no longer in the folder where the server starts. To keep the old cache, stop the server and run this in the old folder before you start the new version for the first time: `mkdir -p ~/.local/share/sonad-api-rs && mv cache.sqlite* ~/.local/share/sonad-api-rs/`. Or set `CACHE_FILE=cache.sqlite`.
+- `CACHE_FILE` is required if `HOME` is not set.
 
 ## [0.2.0] - 2026-12-25
 
