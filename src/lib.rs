@@ -1,6 +1,7 @@
 pub mod api;
 pub mod config;
 pub mod dictionary;
+pub mod download;
 pub mod ekilex;
 pub mod etymology;
 pub mod http;

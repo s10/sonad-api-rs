@@ -1,8 +1,10 @@
 use std::time::{Duration, Instant};
 
+use reqwest::header::HeaderMap;
+use sonad_api::download::{self, HttpDownload};
 use sonad_api::ekilex::{Client, Error};
 use sonad_api::responses::Responses;
-use sonad_api::store::Store;
+use sonad_api::store::SqliteStore;
 use tempfile::TempDir;
 use wiremock::matchers::{method, path, path_regex};
 use wiremock::{Mock, MockServer, ResponseTemplate};
@@ -54,7 +56,7 @@ async fn a_failure_without_a_stored_response_is_an_error() {
 
     let error = setup.responses.search("maja").await.unwrap_err();
 
-    assert!(matches!(error, Error::Status(_)), "{error}");
+    assert!(matches!(error, Error::Download(download::Error::Status(_))), "{error}");
 }
 
 #[tokio::test]
@@ -120,7 +122,7 @@ async fn slow_audio_files_are_not_waited_for() {
 
     let error = setup.responses.paradigms(1).await.unwrap_err();
 
-    assert!(matches!(error, Error::Timeout), "{error}");
+    assert!(matches!(error, Error::Download(download::Error::Timeout)), "{error}");
     assert!(start.elapsed() < Duration::from_secs(3), "{:?}", start.elapsed());
 }
 
@@ -172,9 +174,10 @@ struct Setup {
 impl Setup {
     async fn new(fresh_for: Duration) -> Self {
         let ekilex = MockServer::start().await;
-        let client = Client::new(ekilex.uri().parse().unwrap(), &"key".into(), Duration::from_secs(5)).unwrap();
+        let download = HttpDownload::new(HeaderMap::new(), Duration::from_secs(5)).unwrap();
+        let client = Client::new(ekilex.uri().parse().unwrap(), download);
         let folder = tempfile::tempdir().unwrap();
-        let store = Store::open(&folder.path().join("cache.sqlite"), 10).unwrap();
+        let store = SqliteStore::open(&folder.path().join("cache.sqlite"), 10).unwrap();
         Self { ekilex, responses: Responses::new(client, store, fresh_for), _folder: folder }
     }
 }

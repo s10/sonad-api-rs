@@ -1,12 +1,14 @@
 use std::fs;
 use std::time::Duration;
 
+use reqwest::header::HeaderMap;
 use serde_json::{Value, json};
 use sonad_api::dictionary::Dictionary;
+use sonad_api::download::HttpDownload;
 use sonad_api::ekilex::Client;
 use sonad_api::etymology::Etymology;
 use sonad_api::responses::Responses;
-use sonad_api::store::Store;
+use sonad_api::store::SqliteStore;
 use tempfile::TempDir;
 use wiremock::matchers::{path, path_regex};
 use wiremock::{Mock, MockServer, ResponseTemplate};
@@ -23,15 +25,14 @@ impl Setup {
 
     /// Every dictionary of one setup uses the same cache file.
     pub fn dictionary(&self) -> Dictionary {
-        let base_url = self.ekilex.uri().parse().unwrap();
-        let client = Client::new(base_url, &"key".into(), Duration::from_millis(500)).unwrap();
-        let store = Store::open(&self.folder.path().join("cache.sqlite"), 10).unwrap();
+        let client = Client::new(self.ekilex.uri().parse().unwrap(), download());
+        let store = SqliteStore::open(&self.folder.path().join("cache.sqlite"), 10).unwrap();
         let responses = Responses::new(client, store, Duration::ZERO);
         Dictionary::new(responses, "https://audio.example/".to_owned())
     }
 
     pub fn etymology(&self) -> Etymology {
-        Etymology::new(format!("{}/ety", self.ekilex.uri()).parse().unwrap(), Duration::from_millis(500)).unwrap()
+        Etymology::new(format!("{}/ety", self.ekilex.uri()).parse().unwrap(), download())
     }
 
     pub async fn recorded_word(&self, name: &str) {
@@ -50,6 +51,10 @@ impl Setup {
     pub async fn answer(&self, url_path: &str, body: &Value) {
         Mock::given(path(url_path)).respond_with(ok(body)).mount(&self.ekilex).await;
     }
+}
+
+fn download() -> HttpDownload {
+    HttpDownload::new(HeaderMap::new(), Duration::from_millis(500)).unwrap()
 }
 
 pub fn ok(body: &Value) -> ResponseTemplate {

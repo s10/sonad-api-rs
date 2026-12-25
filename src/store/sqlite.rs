@@ -3,8 +3,12 @@ use std::path::Path;
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::Duration;
 
+use futures_util::future::BoxFuture;
+use futures_util::{FutureExt, TryFutureExt};
 use rusqlite::{Connection, OptionalExtension, params};
 use tokio::task::{JoinError, spawn_blocking};
+
+use super::{Store, StoreError, StoredResponse};
 
 const COMPRESSION_LEVEL: i32 = 9;
 const BYTES_PER_MEGABYTE: i64 = 1_000_000;
@@ -23,14 +27,9 @@ const USED_BYTES: &str = "
 // A replaced row gets a new rowid, so the lowest rowid is the oldest response.
 const DELETE_OLDEST: &str = "DELETE FROM responses WHERE rowid = (SELECT min(rowid) FROM responses)";
 
-pub struct Store {
+pub struct SqliteStore {
     connection: Arc<Mutex<Connection>>,
     max_bytes: i64,
-}
-
-pub struct StoredResponse {
-    pub body: Vec<u8>,
-    pub age: Duration,
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -43,7 +42,7 @@ pub enum Error {
     Interrupted(#[from] JoinError),
 }
 
-impl Store {
+impl SqliteStore {
     pub fn open(file: &Path, max_megabytes: u32) -> Result<Self, Error> {
         let connection = Connection::open(file)?;
         connection.pragma_update(None, "journal_mode", "WAL")?;
@@ -53,7 +52,7 @@ impl Store {
         Ok(Self { connection: Arc::new(Mutex::new(connection)), max_bytes })
     }
 
-    pub async fn get(&self, path: &str) -> Result<Option<StoredResponse>, Error> {
+    async fn read(&self, path: &str) -> Result<Option<StoredResponse>, Error> {
         let path = path.to_owned();
         self.run(move |connection| {
             let row =
@@ -65,7 +64,7 @@ impl Store {
         .await
     }
 
-    pub async fn put(&self, path: &str, body: &[u8]) -> Result<(), Error> {
+    async fn write(&self, path: &str, body: &[u8]) -> Result<(), Error> {
         let (path, body, max_bytes) = (path.to_owned(), body.to_owned(), self.max_bytes);
         self.run(move |connection| {
             let compressed = zstd::encode_all(body.as_slice(), COMPRESSION_LEVEL)?;
@@ -89,6 +88,16 @@ impl Store {
     }
 }
 
+impl Store for SqliteStore {
+    fn get<'a>(&'a self, path: &'a str) -> BoxFuture<'a, Result<Option<StoredResponse>, StoreError>> {
+        self.read(path).err_into().boxed()
+    }
+
+    fn put<'a>(&'a self, path: &'a str, body: &'a [u8]) -> BoxFuture<'a, Result<(), StoreError>> {
+        self.write(path, body).err_into().boxed()
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use std::fs::{self, File};
@@ -100,12 +109,12 @@ mod tests {
     async fn a_response_survives_a_restart() {
         let folder = tempfile::tempdir().unwrap();
         let file = folder.path().join("cache.sqlite");
-        let store = Store::open(&file, 10).unwrap();
+        let store = SqliteStore::open(&file, 10).unwrap();
         store.put("word/search/maja/eki", b"old").await.unwrap();
         store.put("word/search/maja/eki", b"new").await.unwrap();
         drop(store);
 
-        let store = Store::open(&file, 10).unwrap();
+        let store = SqliteStore::open(&file, 10).unwrap();
 
         let stored = store.get("word/search/maja/eki").await.unwrap().expect("nothing is stored");
         assert_eq!(stored.body, b"new");
@@ -117,7 +126,7 @@ mod tests {
     async fn the_oldest_responses_make_room_for_new_ones() {
         let folder = tempfile::tempdir().unwrap();
         let file = folder.path().join("cache.sqlite");
-        let store = Store::open(&file, 1).unwrap();
+        let store = SqliteStore::open(&file, 1).unwrap();
 
         for id in 0..30 {
             store.put(&format!("word/details/{id}/eki"), &incompressible_bytes(100_000)).await.unwrap();
