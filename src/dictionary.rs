@@ -3,7 +3,6 @@ use std::time::Duration;
 
 use futures_util::future::try_join_all;
 use moka::future::Cache;
-use reqwest::StatusCode;
 use serde::Serialize;
 
 use crate::download;
@@ -102,7 +101,7 @@ impl Dictionary {
 impl From<&ekilex::Error> for LookupError {
     fn from(error: &ekilex::Error) -> Self {
         match error {
-            &ekilex::Error::Download(download::Error::Status(StatusCode::BAD_REQUEST)) => Self::InvalidWord,
+            error if error.is_refused_word() => Self::InvalidWord,
             ekilex::Error::Download(error) => error.into(),
             ekilex::Error::ApiKey(_) | ekilex::Error::Format(_) => Self::Unavailable,
         }

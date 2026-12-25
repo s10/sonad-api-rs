@@ -1,8 +1,10 @@
+use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use reqwest::header::HeaderMap;
 use sonad_api::download::{self, HttpDownload};
 use sonad_api::ekilex::{Client, Error};
+use sonad_api::metrics::Metrics;
 use sonad_api::responses::Responses;
 use sonad_api::store::SqliteStore;
 use tempfile::TempDir;
@@ -57,6 +59,36 @@ async fn a_failure_without_a_stored_response_is_an_error() {
     let error = setup.responses.search("maja").await.unwrap_err();
 
     assert!(matches!(error, Error::Download(download::Error::Status(_))), "{error}");
+}
+
+#[tokio::test]
+async fn responses_are_counted_by_source() {
+    for (fresh_for, source_of_second) in [(WEEK, "cache"), (Duration::ZERO, "expired_cache")] {
+        let setup = Setup::new(fresh_for).await;
+        ekilex_answers(json(ONE_WORD)).up_to_n_times(1).mount(&setup.ekilex).await;
+        ekilex_answers(ResponseTemplate::new(503)).mount(&setup.ekilex).await;
+
+        setup.responses.search("maja").await.unwrap();
+        setup.responses.search("maja").await.unwrap();
+        setup.responses.search("puu").await.unwrap_err();
+
+        let metrics = setup.metrics.text().unwrap();
+        for source in ["ekilex", source_of_second, "missing"] {
+            let line = format!("sonad_api_ekilex_responses_total{{source=\"{source}\"}} 1\n");
+            assert!(metrics.contains(&line), "{line}{metrics}");
+        }
+    }
+}
+
+#[tokio::test]
+async fn a_refused_word_is_not_counted_as_a_failure_of_ekilex() {
+    let setup = Setup::new(WEEK).await;
+    ekilex_answers(ResponseTemplate::new(400)).mount(&setup.ekilex).await;
+
+    setup.responses.search("a\\b").await.unwrap_err();
+
+    let metrics = setup.metrics.text().unwrap();
+    assert!(metrics.contains("sonad_api_ekilex_responses_total{source=\"ekilex\"} 1\n"), "{metrics}");
 }
 
 #[tokio::test]
@@ -168,6 +200,7 @@ async fn at_most_eight_calls_run_at_the_same_time() {
 struct Setup {
     ekilex: MockServer,
     responses: Responses,
+    metrics: Arc<Metrics>,
     _folder: TempDir,
 }
 
@@ -178,7 +211,9 @@ impl Setup {
         let client = Client::new(ekilex.uri().parse().unwrap(), download);
         let folder = tempfile::tempdir().unwrap();
         let store = SqliteStore::open(&folder.path().join("cache.sqlite"), 10).unwrap();
-        Self { ekilex, responses: Responses::new(client, store, fresh_for), _folder: folder }
+        let metrics = Arc::new(Metrics::default());
+        let responses = Responses::new(client, store, fresh_for, metrics.clone());
+        Self { ekilex, responses, metrics, _folder: folder }
     }
 }
 

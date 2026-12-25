@@ -9,6 +9,8 @@ use tokio::net::TcpListener;
 use tokio::sync::Notify;
 use tokio::time::sleep;
 
+use crate::metrics::{Metrics, metrics_page};
+
 pub async fn serve(
     listener: TcpListener,
     router: Router,
@@ -38,8 +40,8 @@ pub async fn serve(
     }
 }
 
-pub fn internal_router() -> Router {
-    Router::new().route("/healthz", get(|| async { "ok" }))
+pub fn internal_router(metrics: Arc<Metrics>) -> Router {
+    Router::new().route("/healthz", get(async || "ok")).route("/metrics", get(metrics_page)).with_state(metrics)
 }
 
 #[cfg(test)]
@@ -49,7 +51,9 @@ mod tests {
     use std::net::TcpStream;
 
     use axum::body::Body;
+    use axum::http::header::CONTENT_TYPE;
     use axum::http::{Request, StatusCode};
+    use axum::response::Response;
     use http_body_util::BodyExt;
     use tokio::time::timeout;
     use tower::ServiceExt;
@@ -58,13 +62,35 @@ mod tests {
 
     #[tokio::test]
     async fn healthz_answers_ok() {
-        let request = Request::get("/healthz").body(Body::empty()).unwrap();
-
-        let response = internal_router().oneshot(request).await.unwrap();
+        let response = internal_answer("/healthz").await;
 
         assert_eq!(response.status(), StatusCode::OK);
         assert_eq!(response.into_body().collect().await.unwrap().to_bytes(), "ok");
     }
+
+    #[tokio::test]
+    async fn metrics_have_the_format_of_prometheus() {
+        let response = internal_answer("/metrics").await;
+
+        assert_eq!(response.status(), StatusCode::OK);
+        let content_type = response.headers()[CONTENT_TYPE].to_str().unwrap();
+        assert!(content_type.starts_with("application/openmetrics-text"), "{content_type}");
+        let body = response.into_body().collect().await.unwrap().to_bytes();
+        let body = str::from_utf8(&body).unwrap();
+        for (source, count) in [("cache", 1), ("ekilex", 0), ("expired_cache", 0), ("missing", 0)] {
+            let line = format!("\nsonad_api_ekilex_responses_total{{source=\"{source}\"}} {count}\n");
+            assert!(body.contains(&line), "{line}{body}");
+        }
+        assert!(body.ends_with("\n# EOF\n"), "{body}");
+    }
+
+    async fn internal_answer(path: &str) -> Response {
+        let metrics = Metrics::default();
+        metrics.count_ekilex_response("cache");
+        let request = Request::get(path).body(Body::empty()).unwrap();
+        internal_router(Arc::new(metrics)).oneshot(request).await.unwrap()
+    }
+
     #[tokio::test]
     async fn an_unfinished_request_delays_shutdown_only_up_to_the_limit() {
         let request_started = Arc::new(Notify::new());

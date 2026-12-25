@@ -48,6 +48,8 @@ The responses of Ekilex are kept in a SQLite file, in the container under `/data
 
 On the internet, run the server behind a proxy, and set `CLIENT_IP_SOURCE` to the header in which the proxy sends the client address. Without that setting, all users of the proxy share one limit of 60 requests per minute. For MCP, also set `MCP_ALLOWED_HOSTS` to the host name of the server, and let the proxy pass on the original `Host` header. `/mcp` refuses all other host names.
 
+A second, internal server listens on port 9083. `/healthz` answers `ok` while the server runs. `/metrics` tells Prometheus how many requests came in, how long they took, and whether the responses of Ekilex came from the cache. Do not open this port to the internet.
+
 Settings come from environment variables. `.env.example` lists them; the server does not read `.env` files itself.
 
 ## Check a change

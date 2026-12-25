@@ -15,6 +15,7 @@ use sonad_api::dictionary::Dictionary;
 use sonad_api::download::HttpDownload;
 use sonad_api::ekilex::{Client, api_key_header};
 use sonad_api::etymology::Etymology;
+use sonad_api::metrics::Metrics;
 use sonad_api::responses::Responses;
 use sonad_api::store::SqliteStore;
 use sonad_api::{api, http, mcp};
@@ -53,23 +54,26 @@ async fn run() -> Result<(), Box<dyn Error>> {
     }
     .shared();
 
+    let metrics = Arc::new(Metrics::default());
     let ekilex_download = HttpDownload::new(api_key_header(&config.ekilex_api_key)?, ATTEMPT_TIMEOUT)?;
     let ekilex = Client::new(EKILEX_URL.parse()?, ekilex_download);
     let store = SqliteStore::open(&config.cache_file, config.cache_max_mb)
         .map_err(|error| format!("could not open {}: {error}", config.cache_file.display()))?;
-    let dictionary = Arc::new(Dictionary::new(Responses::new(ekilex, store, FRESH_FOR), config.audio_base_url));
+    let dictionary =
+        Arc::new(Dictionary::new(Responses::new(ekilex, store, FRESH_FOR, metrics.clone()), config.audio_base_url));
     let etymology_download = HttpDownload::new(HeaderMap::new(), ATTEMPT_TIMEOUT)?;
     let etymology = Arc::new(Etymology::new(ETYMOLOGY_URL.parse()?, etymology_download));
     let mcp =
         mcp::service(dictionary.clone(), etymology.clone(), &config.mcp_allowed_hosts, &config.mcp_allowed_origins);
-    let public_router = api::router(dictionary, etymology, mcp, config.client_ip_source, config.unlimited_origins);
+    let public_router =
+        api::router(dictionary, etymology, mcp, config.client_ip_source, config.unlimited_origins, metrics.clone());
 
     let public_listener = listen(config.public_addr).await?;
     let internal_listener = listen(config.internal_addr).await?;
     tracing::info!(public = %config.public_addr, internal = %config.internal_addr, "started");
     tokio::try_join!(
         http::serve(public_listener, public_router, shutdown.clone(), DRAIN_LIMIT),
-        http::serve(internal_listener, http::internal_router(), shutdown, DRAIN_LIMIT),
+        http::serve(internal_listener, http::internal_router(metrics), shutdown, DRAIN_LIMIT),
     )?;
     Ok(())
 }
