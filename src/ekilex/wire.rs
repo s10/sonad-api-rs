@@ -1,6 +1,6 @@
 use serde::{Deserialize, Deserializer};
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Default, Deserialize)]
 pub struct Search {
     pub words: Vec<FoundWord>,
 }
@@ -109,6 +109,19 @@ pub struct WordRelationGroup {
     pub group_type_label: String,
     #[serde(default, deserialize_with = "null_as_empty")]
     pub members: Vec<RelatedWord>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ParadigmDetails {
+    pub paradigm_forms: Vec<ParadigmForm>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ParadigmForm {
+    pub form_id: u64,
+    pub audio_file: Option<String>,
 }
 
 fn null_as_empty<'de, D, T>(deserializer: D) -> Result<Vec<T>, D::Error>
