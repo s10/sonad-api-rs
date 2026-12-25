@@ -38,7 +38,8 @@ fn find(list: &'static str, word: &str) -> Option<&'static str> {
         let newline_before = list.as_bytes()[..middle].iter().rposition(|&byte| byte == b'\n');
         let start = newline_before.map_or(0, |newline| newline + 1);
         let end = start + list[start..].find('\n')?;
-        let (line_word, translations) = list[start..end].trim_end().split_once('\t')?;
+        let line = &list[start..end];
+        let (line_word, translations) = line.strip_suffix('\r').unwrap_or(line).split_once('\t')?;
         match word.cmp(line_word) {
             Ordering::Less => high = start,
             Ordering::Equal => return Some(translations),
@@ -72,7 +73,21 @@ mod tests {
 
     #[test]
     fn windows_line_ends_are_not_part_of_a_translation() {
-        assert_eq!(find("koer\tdog\r\nmaja\tbuilding\thouse\r\n", "maja"), Some("building\thouse"));
+        let list = "koer\tdog\r\nmaja\tbuilding\thouse\r\npuu\ttree\r\n";
+        assert_eq!(find(list, "koer"), Some("dog"));
+        assert_eq!(find(list, "maja"), Some("building\thouse"));
+        assert_eq!(find(list, "puu"), Some("tree"));
+        for missing in ["aed", "laud", "õun"] {
+            assert_eq!(find(list, missing), None);
+        }
+    }
+
+    #[test]
+    fn only_the_line_end_is_removed() {
+        let list = "koer\tdog \nmaja\t\npuu\ttree\n";
+        assert_eq!(find(list, "koer"), Some("dog "));
+        assert_eq!(find(list, "maja"), Some(""));
+        assert_eq!(find(list, "puu"), Some("tree"));
     }
 
     #[test]
