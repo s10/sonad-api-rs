@@ -1,0 +1,34 @@
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: "/"
+    schedule:
+      interval: monthly
+    groups:
+      cargo:
+        applies-to: version-updates
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        applies-to: version-updates
+        patterns: ["*"]
+  - package-ecosystem: docker
+    directory: "/"
+    schedule:
+      interval: monthly
+    groups:
+      docker:
+        applies-to: version-updates
+        patterns: ["*"]
+  - package-ecosystem: rust-toolchain
+    directory: "/"
+    schedule:
+      interval: monthly
+    groups:
+      rust-toolchain:
+        applies-to: version-updates
+        patterns: ["*"]
