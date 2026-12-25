@@ -2,11 +2,11 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [0.3.0] - 2026-12-25
 
 ### Changed
 
-- The first lookup is faster, and the server uses less memory, because it no longer loads the word lists.
+- The first lookup is faster, and the server uses less memory, because it no longer loads the et-en translation lists.
 
 ## [0.2.1] - 2026-12-25
 
