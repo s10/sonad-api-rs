@@ -1,3 +1,5 @@
+use std::sync::Arc;
+
 use indexmap::IndexMap;
 use serde::{Serialize, Serializer};
 
@@ -5,28 +7,28 @@ use crate::translate::Language;
 
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct WordAnswer<'a> {
-    pub requested_word: &'a str,
-    pub estonian_word: &'a str,
-    pub search_result: &'a [Entry],
-    pub translations: [WordTranslations<'a>; 1],
+pub struct WordAnswer {
+    pub requested_word: String,
+    pub estonian_word: String,
+    pub search_result: Arc<Vec<Entry>>,
+    pub translations: [WordTranslations; 1],
 }
 
 #[derive(Debug, Serialize)]
-pub struct WordTranslations<'a> {
+pub struct WordTranslations {
     from: &'static str,
     to: &'static str,
-    input: &'a str,
-    translations: Vec<&'static str>,
+    input: String,
+    pub translations: Vec<&'static str>,
 }
 
-impl<'a> WordTranslations<'a> {
-    pub fn new(word: &'a str, language: Language, translations: Vec<&'static str>) -> Self {
+impl WordTranslations {
+    pub fn new(word: &str, language: Language, translations: Vec<&'static str>) -> Self {
         let (from, to) = match language {
             Language::Estonian => ("et", "en"),
             Language::English => ("en", "et"),
         };
-        Self { from, to, input: word, translations }
+        Self { from, to, input: word.to_owned(), translations }
     }
 }
 

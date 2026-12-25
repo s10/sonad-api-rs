@@ -2,7 +2,14 @@
 
 An Estonian dictionary API and MCP server on top of [Ekilex](https://ekilex.ee), the dictionary system of the Institute of the Estonian Language (EKI). It is a Rust rewrite of the v2 API of [NoorKaru/sonad-api](https://github.com/NoorKaru/sonad-api).
 
-The rewrite is in progress. The server answers `/v2/{word}` for Estonian words and `/v2/{word}?lg=en` for English words. The other routes and the MCP server are not there yet.
+The rewrite is in progress. The MCP server is not there yet.
+
+| Address | Answer |
+|---|---|
+| `/v2/{word}` | the entries of an Estonian word as JSON |
+| `/v2/{word}?lg=en` | the same for an English word |
+| `/v2/ascii/{word}` | the main facts as a text table, also with `?lg=en` |
+| `/v2/etymology/{word}` | the origin of an Estonian word as JSON |
 
 ## Run
 
@@ -12,6 +19,8 @@ The server needs an Ekilex API key.
 EKILEX_API_KEY=<key> cargo run
 curl http://127.0.0.1:8083/v2/maja
 curl 'http://127.0.0.1:8083/v2/house?lg=en'
+curl http://127.0.0.1:8083/v2/ascii/maja
+curl http://127.0.0.1:8083/v2/etymology/maja
 ```
 
 Or in a container:
@@ -41,6 +50,7 @@ All dictionary data comes from the [Institute of the Estonian Language](https://
 
 - words, forms and meanings: [Ekilex](https://ekilex.ee)
 - recordings of word forms: [Sõnaveeb](https://sonaveeb.ee)
+- word origins: the [etymological dictionary](https://arhiiv.eki.ee/dict/ety/), © 2012 its authors and EKI, read from the website for each word
 - translations: the [English-Estonian dictionary](https://arhiiv.eki.ee/litsents/) (2017), free to use
 
 ## Licence

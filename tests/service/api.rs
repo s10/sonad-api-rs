@@ -1,5 +1,4 @@
 use std::future::pending;
-use std::sync::Arc;
 use std::time::Duration;
 
 use axum_client_ip::ClientIpSource;
@@ -7,7 +6,7 @@ use reqwest::{Method, Response, StatusCode};
 use serde_json::{Value, json};
 use sonad_api::{api, http};
 use tokio::net::TcpListener;
-use wiremock::matchers::any;
+use wiremock::matchers::{any, path, query_param};
 use wiremock::{Mock, ResponseTemplate};
 
 use crate::setup::{Setup, ok, recorded};
@@ -106,6 +105,103 @@ async fn an_unknown_english_word_is_an_error() {
     assert_eq!(response.status(), StatusCode::BAD_REQUEST);
     let error = json!({ "message": "No Translation found for xqzz", "status": 400 });
     assert_eq!(json_body(response).await, error);
+}
+
+#[tokio::test]
+async fn a_word_as_a_text_table_is_the_same_as_in_typescript() {
+    let setup = Setup::new().await;
+    setup.recorded_word("aitah").await;
+    let api = Api::start(&setup, ClientIpSource::ConnectInfo).await;
+
+    let response = api.get("/v2/ascii/ait%C3%A4h").await;
+
+    assert_eq!(response.headers()["content-type"], "text/plain; charset=utf-8");
+    assert_eq!(response.text().await.unwrap(), recorded("aitah", "table.txt"));
+}
+
+#[tokio::test]
+async fn a_table_without_entries_is_a_short_text() {
+    let setup = Setup::new().await;
+    setup.answer("/word/search/xqzz/eki", &json!({ "words": [] })).await;
+    let api = Api::start(&setup, ClientIpSource::ConnectInfo).await;
+
+    for path in ["/v2/ascii/xqzz", "/v2/ascii/xqzz/", "/v2/ascii/xqzz?lg=en"] {
+        let response = api.get(path).await;
+
+        assert_eq!(response.status(), StatusCode::OK, "{path}");
+        assert_eq!(response.text().await.unwrap(), "no ascii for you!\n", "{path}");
+    }
+}
+
+#[tokio::test]
+async fn etymology_is_read_from_the_page_of_eki() {
+    let setup = Setup::new().await;
+    let page = ResponseTemplate::new(200).set_body_raw(include_str!("etymology.html"), "text/html");
+    let request = Mock::given(path("/ety")).and(query_param("Q", "näidis"));
+    request.respond_with(page).expect(1).mount(&setup.ekilex).await;
+    let api = Api::start(&setup, ClientIpSource::ConnectInfo).await;
+    let cognate = |language, words: &[&str], meanings: &[&str], questionable| json!({ "language": language, "words": words, "meanings": meanings, "questionable": questionable });
+    let expected = json!([
+        {
+            "headword": "näidis",
+            "inflectionForms": ["näidise", "näidist"],
+            "definitions": ["väljamõeldud sõna", "katse & proov"],
+            "cognates": [
+                cognate("esimene keel", &["naida"], &["näitama"], true),
+                cognate("teine keel", &["naito", "naite"], &["näide", "kuju"], false),
+                cognate("kolmas keel", &["nait", "naid"], &[], true),
+                cognate("viies keel", &["nad"], &[], false),
+            ],
+            "etymNote": "Väljamõeldud tüvi, vrd neljas keel nai 'pilt'.",
+            "seeAlso": ["näide"],
+        },
+        {
+            "headword": "näidis",
+            "inflectionForms": [],
+            "definitions": ["teine artikkel"],
+            "cognates": [],
+            "etymNote": "",
+            "seeAlso": [],
+        },
+    ]);
+
+    for _ in 0..2 {
+        assert_eq!(json_body(api.get("/v2/etymology/n%C3%A4idis").await).await, expected);
+    }
+}
+
+#[tokio::test]
+async fn a_word_without_etymology_is_not_found() {
+    let nothing_found = r#"<P class="inf">P&auml;ring ei andnud tulemusi!</P>"#;
+    let similar_words = include_str!("etymology.html");
+    for page in [nothing_found, similar_words] {
+        let setup = Setup::new().await;
+        let page = ResponseTemplate::new(200).set_body_raw(page, "text/html");
+        Mock::given(path("/ety")).respond_with(page).mount(&setup.ekilex).await;
+        let api = Api::start(&setup, ClientIpSource::ConnectInfo).await;
+
+        let response = api.get("/v2/etymology/xqzz/").await;
+
+        assert_eq!(response.status(), StatusCode::NOT_FOUND);
+        let error = json!({ "message": "No etymology found for \"xqzz\"", "status": 404 });
+        assert_eq!(json_body(response).await, error);
+    }
+}
+
+#[tokio::test]
+async fn a_failure_of_the_etymology_archive_is_reported() {
+    for (answer, status) in [
+        (ResponseTemplate::new(503), 502),
+        (ResponseTemplate::new(200).set_body_raw("<h1>Internal error</h1>", "text/html"), 502),
+        (ResponseTemplate::new(200).set_delay(Duration::from_secs(5)), 504),
+    ] {
+        let setup = Setup::new().await;
+        Mock::given(path("/ety")).respond_with(answer).mount(&setup.ekilex).await;
+        let api = Api::start(&setup, ClientIpSource::ConnectInfo).await;
+
+        assert_is_error(api.get("/v2/etymology/maja").await, status).await;
+        assert_is_error(api.get("/v2/etymology/ma*").await, 400).await;
+    }
 }
 
 #[tokio::test]
@@ -240,7 +336,8 @@ impl Api {
     async fn start(setup: &Setup, client_ip_source: ClientIpSource) -> Self {
         let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
         let base_url = format!("http://{}", listener.local_addr().unwrap());
-        let router = api::router(Arc::new(setup.dictionary()), client_ip_source, vec![UNLIMITED_ORIGIN.to_owned()]);
+        let router =
+            api::router(setup.dictionary(), setup.etymology(), client_ip_source, vec![UNLIMITED_ORIGIN.to_owned()]);
         tokio::spawn(http::serve(listener, router, pending(), Duration::ZERO));
         Self { base_url, client: reqwest::Client::new() }
     }
