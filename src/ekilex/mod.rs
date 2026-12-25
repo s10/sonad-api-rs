@@ -1,4 +1,4 @@
 mod client;
 pub mod wire;
 
-pub use client::{Client, Error};
+pub use client::{Client, Error, Request};

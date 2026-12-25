@@ -6,12 +6,16 @@ use reqwest::redirect::Policy;
 use reqwest::{StatusCode, Url};
 use secrecy::{ExposeSecret, SecretString};
 
-use super::wire::{Search, WordDetails};
-
 const API_KEY_HEADER: HeaderName = HeaderName::from_static("ekilex-api-key");
 const DATASET: &str = "eki";
 const MAX_RETRIES: usize = 1;
 const RETRY_DELAY: Duration = Duration::from_millis(100);
+
+pub enum Request {
+    Search(String),
+    WordDetails(u64),
+    Paradigms(u64),
+}
 
 pub struct Client {
     http: reqwest::Client,
@@ -44,23 +48,10 @@ impl Client {
         Ok(Self { http, base_url })
     }
 
-    pub async fn search(&self, word: &str) -> Result<Search, Error> {
-        let body = self.get(["word", "search", word, DATASET]).await?;
-        Ok(serde_json::from_slice(&body)?)
-    }
-
-    pub async fn word_details(&self, word_id: u64) -> Result<Option<WordDetails>, Error> {
-        let body = self.get(["word", "details", &word_id.to_string(), DATASET]).await?;
-        if body.is_empty() {
-            return Ok(None);
-        }
-        Ok(Some(serde_json::from_slice(&body)?))
-    }
-
-    async fn get(&self, path: [&str; 4]) -> Result<Vec<u8>, Error> {
+    pub async fn fetch(&self, request: &Request) -> Result<Vec<u8>, Error> {
         let mut url = self.base_url.clone();
         if let Ok(mut segments) = url.path_segments_mut() {
-            segments.pop_if_empty().extend(path);
+            segments.pop_if_empty().extend(request.segments());
         }
 
         let retry_once =
@@ -73,6 +64,20 @@ impl Client {
         match response.status() {
             StatusCode::OK => Ok(response.bytes().await?.into()),
             status => Err(Error::Status(status)),
+        }
+    }
+}
+
+impl Request {
+    pub fn path(&self) -> String {
+        self.segments().join("/")
+    }
+
+    fn segments(&self) -> Vec<String> {
+        match self {
+            Self::Search(word) => vec!["word".into(), "search".into(), word.clone(), DATASET.into()],
+            Self::WordDetails(id) => vec!["word".into(), "details".into(), id.to_string(), DATASET.into()],
+            Self::Paradigms(id) => vec!["paradigm".into(), "details".into(), id.to_string()],
         }
     }
 }

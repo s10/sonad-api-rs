@@ -1,0 +1,131 @@
+use std::time::{Duration, Instant};
+
+use sonad_api::ekilex::{Client, Error};
+use sonad_api::responses::Responses;
+use sonad_api::store::Store;
+use tempfile::TempDir;
+use wiremock::matchers::{method, path};
+use wiremock::{Mock, MockServer, ResponseTemplate};
+
+const ONE_WORD: &str = r#"{"words": [{"wordId": 1}]}"#;
+const OTHER_WORD: &str = r#"{"words": [{"wordId": 2}]}"#;
+const NO_WORDS: &str = r#"{"words": []}"#;
+const WEEK: Duration = Duration::from_hours(7 * 24);
+
+#[tokio::test]
+async fn a_fresh_response_comes_from_the_store() {
+    let setup = Setup::new(WEEK).await;
+    ekilex_answers(json(ONE_WORD)).expect(1).mount(&setup.ekilex).await;
+
+    let first = setup.responses.search("maja").await.unwrap();
+    let second = setup.responses.search("maja").await.unwrap();
+
+    assert_eq!((first.words[0].word_id, second.words[0].word_id), (1, 1));
+}
+
+#[tokio::test]
+async fn an_old_response_is_fetched_again() {
+    let setup = Setup::new(Duration::ZERO).await;
+    ekilex_answers(json(ONE_WORD)).up_to_n_times(1).mount(&setup.ekilex).await;
+    ekilex_answers(json(OTHER_WORD)).expect(1).mount(&setup.ekilex).await;
+
+    setup.responses.search("maja").await.unwrap();
+    let second = setup.responses.search("maja").await.unwrap();
+
+    assert_eq!(second.words[0].word_id, 2);
+}
+
+#[tokio::test]
+async fn an_old_response_is_used_when_ekilex_is_down() {
+    let setup = Setup::new(Duration::ZERO).await;
+    ekilex_answers(json(ONE_WORD)).up_to_n_times(1).mount(&setup.ekilex).await;
+    ekilex_answers(ResponseTemplate::new(503)).mount(&setup.ekilex).await;
+
+    setup.responses.search("maja").await.unwrap();
+    let second = setup.responses.search("maja").await.unwrap();
+
+    assert_eq!(second.words[0].word_id, 1);
+}
+
+#[tokio::test]
+async fn a_failure_without_a_stored_response_is_an_error() {
+    let setup = Setup::new(WEEK).await;
+    ekilex_answers(ResponseTemplate::new(503)).mount(&setup.ekilex).await;
+
+    let error = setup.responses.search("maja").await.unwrap_err();
+
+    assert!(matches!(error, Error::Status(_)), "{error}");
+}
+
+#[tokio::test]
+async fn an_empty_search_is_not_stored() {
+    let setup = Setup::new(WEEK).await;
+    ekilex_answers(json(NO_WORDS)).expect(2).mount(&setup.ekilex).await;
+
+    setup.responses.search("maja").await.unwrap();
+    setup.responses.search("maja").await.unwrap();
+}
+
+#[tokio::test]
+async fn an_empty_answer_means_that_the_word_does_not_exist() {
+    let setup = Setup::new(WEEK).await;
+    Mock::given(path("/word/details/1/eki"))
+        .respond_with(ResponseTemplate::new(200))
+        .expect(1)
+        .mount(&setup.ekilex)
+        .await;
+
+    let details = setup.responses.word_details(1).await.unwrap();
+
+    assert!(details.is_none());
+}
+
+#[tokio::test]
+async fn paradigms_carry_the_audio_files() {
+    let setup = Setup::new(WEEK).await;
+    let body = r#"[{"paradigmForms": [{"formId": 7, "audioFile": "h_10753.mp3"}, {"formId": 8, "audioFile": null}]}]"#;
+    Mock::given(path("/paradigm/details/1")).respond_with(json(body)).mount(&setup.ekilex).await;
+
+    let paradigms = setup.responses.paradigms(1).await.unwrap();
+
+    let forms = &paradigms[0].paradigm_forms;
+    assert_eq!((forms[0].form_id, forms[0].audio_file.as_deref()), (7, Some("h_10753.mp3")));
+    assert_eq!((forms[1].form_id, forms[1].audio_file.as_deref()), (8, None));
+}
+
+#[tokio::test]
+async fn at_most_eight_calls_run_at_the_same_time() {
+    let setup = Setup::new(WEEK).await;
+    let answer_time = Duration::from_millis(200);
+    ekilex_answers(json(ONE_WORD).set_delay(answer_time)).expect(9).mount(&setup.ekilex).await;
+    let words: Vec<_> = (0..9).map(|number| format!("word{number}")).collect();
+    let start = Instant::now();
+
+    futures_util::future::try_join_all(words.iter().map(|word| setup.responses.search(word))).await.unwrap();
+
+    assert!(start.elapsed() >= 2 * answer_time, "{:?}", start.elapsed());
+}
+
+struct Setup {
+    ekilex: MockServer,
+    responses: Responses,
+    _folder: TempDir,
+}
+
+impl Setup {
+    async fn new(fresh_for: Duration) -> Self {
+        let ekilex = MockServer::start().await;
+        let client = Client::new(ekilex.uri().parse().unwrap(), &"key".into(), Duration::from_secs(5)).unwrap();
+        let folder = tempfile::tempdir().unwrap();
+        let store = Store::open(&folder.path().join("cache.sqlite"), 10).unwrap();
+        Self { ekilex, responses: Responses::new(client, store, fresh_for), _folder: folder }
+    }
+}
+
+fn ekilex_answers(answer: ResponseTemplate) -> Mock {
+    Mock::given(method("GET")).respond_with(answer)
+}
+
+fn json(body: &str) -> ResponseTemplate {
+    ResponseTemplate::new(200).set_body_raw(body, "application/json")
+}
