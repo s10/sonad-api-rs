@@ -1,7 +1,7 @@
-use std::io;
 use std::path::Path;
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::Duration;
+use std::{fs, io};
 
 use futures_util::future::BoxFuture;
 use futures_util::{FutureExt, TryFutureExt};
@@ -34,6 +34,8 @@ pub struct SqliteStore {
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
+    #[error("its folder could not be created: {0}")]
+    Folder(#[source] io::Error),
     #[error("the cache file failed: {0}")]
     Database(#[from] rusqlite::Error),
     #[error("a cached response could not be compressed or decompressed: {0}")]
@@ -44,6 +46,9 @@ pub enum Error {
 
 impl SqliteStore {
     pub fn open(file: &Path, max_megabytes: u32) -> Result<Self, Error> {
+        if let Some(folder) = file.parent() {
+            fs::create_dir_all(folder).map_err(Error::Folder)?;
+        }
         let connection = Connection::open(file)?;
         connection.pragma_update(None, "journal_mode", "WAL")?;
         connection.pragma_update(None, "synchronous", "NORMAL")?;
@@ -100,10 +105,20 @@ impl Store for SqliteStore {
 
 #[cfg(test)]
 mod tests {
-    use std::fs::{self, File};
+    use std::fs::File;
     use std::io::Read;
 
     use super::*;
+
+    #[test]
+    fn a_missing_folder_is_created() {
+        let folder = tempfile::tempdir().unwrap();
+        let file = folder.path().join("share/sonad-api-rs/cache.sqlite");
+
+        SqliteStore::open(&file, 10).unwrap();
+
+        assert!(file.exists());
+    }
 
     #[tokio::test]
     async fn a_response_survives_a_restart() {

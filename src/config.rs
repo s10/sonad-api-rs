@@ -5,6 +5,8 @@ use std::str::FromStr;
 use axum_client_ip::ClientIpSource;
 use secrecy::SecretString;
 
+const DEFAULT_CACHE_FILE: &str = ".local/share/sonad-api-rs/cache.sqlite";
+
 #[derive(Debug)]
 pub struct Config {
     pub public_addr: SocketAddr,
@@ -39,7 +41,7 @@ impl Config {
             public_addr: parsed("PUBLIC_ADDR", "127.0.0.1:8083", var)?,
             internal_addr: parsed("INTERNAL_ADDR", "127.0.0.1:9083", var)?,
             ekilex_api_key: var("EKILEX_API_KEY").ok_or(Error::Missing("EKILEX_API_KEY"))?.into(),
-            cache_file: text("CACHE_FILE", "cache.sqlite").into(),
+            cache_file: cache_file(var)?,
             cache_max_mb: parsed("CACHE_MAX_MB", "2000", var)?,
             audio_base_url: text("AUDIO_BASE_URL", "https://sonaveeb.ee/files/audio/"),
             client_ip_source: parsed("CLIENT_IP_SOURCE", "ConnectInfo", var)?,
@@ -48,6 +50,11 @@ impl Config {
             mcp_allowed_origins: list(&text("MCP_ALLOWED_ORIGINS", "")),
         })
     }
+}
+
+fn cache_file(var: impl Fn(&str) -> Option<String>) -> Result<PathBuf, Error> {
+    let in_home_folder = || Some(PathBuf::from(var("HOME")?).join(DEFAULT_CACHE_FILE));
+    var("CACHE_FILE").map(PathBuf::from).or_else(in_home_folder).ok_or(Error::Missing("CACHE_FILE"))
 }
 
 fn list(text: &str) -> Vec<String> {
@@ -86,7 +93,7 @@ mod tests {
         assert_eq!(config.ekilex_api_key.expose_secret(), "secret");
         assert_eq!(config.public_addr, "127.0.0.1:8083".parse().unwrap());
         assert_eq!(config.internal_addr, "127.0.0.1:9083".parse().unwrap());
-        assert_eq!(config.cache_file, PathBuf::from("cache.sqlite"));
+        assert_eq!(config.cache_file, PathBuf::from("/home/me/.local/share/sonad-api-rs/cache.sqlite"));
         assert_eq!(config.cache_max_mb, 2000);
         assert_eq!(config.audio_base_url, "https://sonaveeb.ee/files/audio/");
         assert_eq!(config.client_ip_source, ClientIpSource::ConnectInfo);
@@ -138,7 +145,7 @@ mod tests {
         let config = config(&[&[("EKILEX_API_KEY", "secret")], &vars[..]].concat()).unwrap();
 
         assert_eq!(config.public_addr, "127.0.0.1:8083".parse().unwrap());
-        assert_eq!(config.cache_file, PathBuf::from("cache.sqlite"));
+        assert_eq!(config.cache_file, PathBuf::from("/home/me/.local/share/sonad-api-rs/cache.sqlite"));
         assert_eq!(config.cache_max_mb, 2000);
         assert_eq!(config.audio_base_url, "https://sonaveeb.ee/files/audio/");
     }
@@ -159,7 +166,15 @@ mod tests {
         assert!(error.starts_with("MCP_ALLOWED_HOSTS is not valid"), "{error}");
     }
 
+    #[test]
+    fn without_a_home_folder_the_cache_file_is_required() {
+        let error = config(&[("EKILEX_API_KEY", "secret"), ("HOME", "")]).unwrap_err().to_string();
+
+        assert_eq!(error, "CACHE_FILE is not set");
+    }
+
     fn config(vars: &[(&str, &str)]) -> Result<Config, Error> {
+        let vars = [vars, &[("HOME", "/home/me")]].concat();
         Config::from_vars(|name| {
             let (_, value) = vars.iter().find(|(var, _)| *var == name)?;
             Some((*value).to_owned())
