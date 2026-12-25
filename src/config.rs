@@ -186,6 +186,14 @@ mod tests {
     }
 
     #[test]
+    fn a_chosen_cache_file_needs_no_home_folder() {
+        let config =
+            config(&[("EKILEX_API_KEY", "secret"), ("HOME", ""), ("CACHE_FILE", "/data/cache.sqlite")]).unwrap();
+
+        assert_eq!(config.cache_file, PathBuf::from("/data/cache.sqlite"));
+    }
+
+    #[test]
     fn only_the_default_cache_folder_is_created() {
         let folder = tempfile::tempdir().unwrap();
         let home = folder.path().to_str().unwrap();
