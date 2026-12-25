@@ -2,6 +2,12 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+
+- The first lookup is faster, and the server uses less memory, because it no longer loads the word lists.
+
 ## [0.2.1] - 2026-12-25
 
 ### Changed
