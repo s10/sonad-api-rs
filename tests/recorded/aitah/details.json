@@ -1,0 +1,670 @@
+[
+  {
+    "word": {
+      "wordId": 155605,
+      "paradigms": [
+        {
+          "wordClass": "muutumatu",
+          "inflectionType": null,
+          "forms": [
+            {
+              "id": 5484276,
+              "value": "aitäh",
+              "morphCode": "ID",
+              "morphValue": "muutumatu sõna (indekl)"
+            }
+          ]
+        }
+      ]
+    },
+    "lexemes": [
+      {
+        "lexemeId": 1143394,
+        "meaningId": 570657,
+        "datasetCode": "eki",
+        "pos": [
+          {
+            "code": "interj",
+            "value": "hüüdsõna, interjektsioon"
+          }
+        ],
+        "meaning": {
+          "definitions": [
+            {
+              "value": "sõna, mida kasutatakse tänamisel"
+            },
+            {
+              "value": "sõna, mida sa ütled, kui keegi sulle midagi annab või kui sa oled millegi eest tänulik"
+            },
+            {
+              "value": "tänamissõna"
+            }
+          ]
+        },
+        "usages": [
+          {
+            "value": "Aitäh, Mari!"
+          },
+          {
+            "value": "Aitäh abi eest!"
+          },
+          {
+            "value": "Olete oodatud kuulama. – Aitäh kutsumast!"
+          },
+          {
+            "value": "Palun võta veel üks komm. – Aitäh!"
+          },
+          {
+            "value": "Suur aitäh!"
+          },
+          {
+            "value": "Aitäh, et appi tulid."
+          },
+          {
+            "value": "Aitäh abi ja toetuse eest!"
+          },
+          {
+            "value": "Aitäh ilusa kaardi eest."
+          },
+          {
+            "value": "Aitäh nõu andmast."
+          }
+        ],
+        "governments": [
+          {
+            "value": "mille eest"
+          },
+          {
+            "value": "mida tegemast"
+          }
+        ],
+        "synonymLangGroups": [
+          {
+            "lang": "eng",
+            "synonyms": [
+              {
+                "wordLang": "eng",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "thank you"
+                  }
+                ]
+              },
+              {
+                "wordLang": "eng",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "thanks"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "lang": "est",
+            "synonyms": [
+              {
+                "wordLang": "est",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "aitüma"
+                  }
+                ]
+              },
+              {
+                "wordLang": "est",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "aituma"
+                  }
+                ]
+              },
+              {
+                "wordLang": "est",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "tänan"
+                  }
+                ]
+              },
+              {
+                "wordLang": "est",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "tänud"
+                  }
+                ]
+              },
+              {
+                "wordLang": "est",
+                "weight": 0.7,
+                "words": [
+                  {
+                    "wordValue": "tänu"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "lang": "fra",
+            "synonyms": [
+              {
+                "wordLang": "fra",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "merci"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "lang": "rus",
+            "synonyms": [
+              {
+                "wordLang": "rus",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "спасибо"
+                  }
+                ]
+              },
+              {
+                "wordLang": "rus",
+                "weight": 0.7,
+                "words": [
+                  {
+                    "wordValue": "спасибо"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "lang": "ukr",
+            "synonyms": [
+              {
+                "wordLang": "ukr",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "дякую"
+                  }
+                ]
+              },
+              {
+                "wordLang": "ukr",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "спасибі"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "wordRelationDetails": {
+      "level1WordRelationGroups": [
+        {
+          "groupTypeLabel": "tuletusalus (moodustatud sõnast)",
+          "members": [
+            {
+              "wordValue": "aitähhitama"
+            }
+          ]
+        }
+      ],
+      "level2WordRelationGroups": [
+        {
+          "groupTypeLabel": "põhisõna (liitsõna järelosa)",
+          "members": null
+        },
+        {
+          "groupTypeLabel": "laiend (liitsõna esiosa)",
+          "members": null
+        },
+        {
+          "groupTypeLabel": "Liitsõnad järelosaga (põhisõna)",
+          "members": null
+        },
+        {
+          "groupTypeLabel": "Liitsõnad esiosaga (laiend)",
+          "members": null
+        }
+      ],
+      "level3WordRelationGroups": [
+        {
+          "groupTypeLabel": "Ühendid",
+          "members": null
+        },
+        {
+          "groupTypeLabel": "Veel sarnaseid sõnu",
+          "members": [
+            {
+              "wordValue": "aitüma"
+            },
+            {
+              "wordValue": "tänusõnad"
+            }
+          ]
+        },
+        {
+          "groupTypeLabel": "Võimalikud vasted",
+          "members": [
+            {
+              "wordValue": "спасибо"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "word": {
+      "wordId": 155606,
+      "paradigms": [
+        {
+          "wordClass": "noomen",
+          "inflectionType": "22e",
+          "forms": [
+            {
+              "id": 15523148,
+              "value": "aitäh",
+              "morphCode": "SgN",
+              "morphValue": "ainsuse nimetav"
+            },
+            {
+              "id": 15523149,
+              "value": "aitähhi",
+              "morphCode": "SgG",
+              "morphValue": "ainsuse omastav"
+            },
+            {
+              "id": 15523150,
+              "value": "aitähhi",
+              "morphCode": "SgP",
+              "morphValue": "ainsuse osastav"
+            },
+            {
+              "id": 15523151,
+              "value": "aitähhi",
+              "morphCode": "SgAdt",
+              "morphValue": "ainsuse suunduv e lühike sisseütlev"
+            },
+            {
+              "id": 15523152,
+              "value": "aitähhisse",
+              "morphCode": "SgIll",
+              "morphValue": "ainsuse sisseütlev"
+            },
+            {
+              "id": 15523153,
+              "value": "aitähhis",
+              "morphCode": "SgIn",
+              "morphValue": "ainsuse seesütlev"
+            },
+            {
+              "id": 15523154,
+              "value": "aitähhist",
+              "morphCode": "SgEl",
+              "morphValue": "ainsuse seestütlev"
+            },
+            {
+              "id": 15523155,
+              "value": "aitähhile",
+              "morphCode": "SgAll",
+              "morphValue": "ainsuse alaleütlev"
+            },
+            {
+              "id": 15523156,
+              "value": "aitähhil",
+              "morphCode": "SgAd",
+              "morphValue": "ainsuse alalütlev"
+            },
+            {
+              "id": 15523157,
+              "value": "aitähhilt",
+              "morphCode": "SgAbl",
+              "morphValue": "ainsuse alaltütlev"
+            },
+            {
+              "id": 15523158,
+              "value": "aitähhiks",
+              "morphCode": "SgTr",
+              "morphValue": "ainsuse saav"
+            },
+            {
+              "id": 15523159,
+              "value": "aitähhini",
+              "morphCode": "SgTer",
+              "morphValue": "ainsuse rajav"
+            },
+            {
+              "id": 15523160,
+              "value": "aitähhina",
+              "morphCode": "SgEs",
+              "morphValue": "ainsuse olev"
+            },
+            {
+              "id": 15523161,
+              "value": "aitähhita",
+              "morphCode": "SgAb",
+              "morphValue": "ainsuse ilmaütlev"
+            },
+            {
+              "id": 15523162,
+              "value": "aitähhiga",
+              "morphCode": "SgKom",
+              "morphValue": "ainsuse kaasaütlev"
+            },
+            {
+              "id": 15523163,
+              "value": "aitähhid",
+              "morphCode": "PlN",
+              "morphValue": "mitmuse nimetav"
+            },
+            {
+              "id": 15523164,
+              "value": "aitähhide",
+              "morphCode": "PlG",
+              "morphValue": "mitmuse omastav"
+            },
+            {
+              "id": 15523165,
+              "value": "aitähhe",
+              "morphCode": "PlP",
+              "morphValue": "mitmuse osastav"
+            },
+            {
+              "id": 15523166,
+              "value": "aitähhisid",
+              "morphCode": "PlP",
+              "morphValue": "mitmuse osastav"
+            },
+            {
+              "id": 15523167,
+              "value": "aitähhidesse",
+              "morphCode": "PlIll",
+              "morphValue": "mitmuse sisseütlev"
+            },
+            {
+              "id": 15523168,
+              "value": "aitähhesse",
+              "morphCode": "PlIll",
+              "morphValue": "mitmuse sisseütlev"
+            },
+            {
+              "id": 15523169,
+              "value": "aitähhides",
+              "morphCode": "PlIn",
+              "morphValue": "mitmuse seesütlev"
+            },
+            {
+              "id": 15523170,
+              "value": "aitähhes",
+              "morphCode": "PlIn",
+              "morphValue": "mitmuse seesütlev"
+            },
+            {
+              "id": 15523172,
+              "value": "aitähhidest",
+              "morphCode": "PlEl",
+              "morphValue": "mitmuse seestütlev"
+            },
+            {
+              "id": 15523171,
+              "value": "aitähhest",
+              "morphCode": "PlEl",
+              "morphValue": "mitmuse seestütlev"
+            },
+            {
+              "id": 15523173,
+              "value": "aitähhidele",
+              "morphCode": "PlAll",
+              "morphValue": "mitmuse alaleütlev"
+            },
+            {
+              "id": 15523174,
+              "value": "aitähhele",
+              "morphCode": "PlAll",
+              "morphValue": "mitmuse alaleütlev"
+            },
+            {
+              "id": 15523175,
+              "value": "aitähhidel",
+              "morphCode": "PlAd",
+              "morphValue": "mitmuse alalütlev"
+            },
+            {
+              "id": 15523176,
+              "value": "aitähhel",
+              "morphCode": "PlAd",
+              "morphValue": "mitmuse alalütlev"
+            },
+            {
+              "id": 15523177,
+              "value": "aitähhidelt",
+              "morphCode": "PlAbl",
+              "morphValue": "mitmuse alaltütlev"
+            },
+            {
+              "id": 15523178,
+              "value": "aitähhelt",
+              "morphCode": "PlAbl",
+              "morphValue": "mitmuse alaltütlev"
+            },
+            {
+              "id": 15523179,
+              "value": "aitähhideks",
+              "morphCode": "PlTr",
+              "morphValue": "mitmuse saav"
+            },
+            {
+              "id": 15523180,
+              "value": "aitähheks",
+              "morphCode": "PlTr",
+              "morphValue": "mitmuse saav"
+            },
+            {
+              "id": 15523181,
+              "value": "aitähhideni",
+              "morphCode": "PlTer",
+              "morphValue": "mitmuse rajav"
+            },
+            {
+              "id": 15523182,
+              "value": "aitähhidena",
+              "morphCode": "PlEs",
+              "morphValue": "mitmuse olev"
+            },
+            {
+              "id": 15523183,
+              "value": "aitähhideta",
+              "morphCode": "PlAb",
+              "morphValue": "mitmuse ilmaütlev"
+            },
+            {
+              "id": 15523184,
+              "value": "aitähhidega",
+              "morphCode": "PlKom",
+              "morphValue": "mitmuse kaasaütlev"
+            }
+          ]
+        }
+      ]
+    },
+    "lexemes": [
+      {
+        "lexemeId": 2162597,
+        "meaningId": 570648,
+        "datasetCode": "eki",
+        "pos": [
+          {
+            "code": "s",
+            "value": "nimisõna, substantiiv"
+          }
+        ],
+        "meaning": {
+          "definitions": [
+            {
+              "value": "ainult tänusõnade ütlemine, pelk sõnaline tänu (ja ei midagi enamat)"
+            }
+          ]
+        },
+        "usages": [
+          {
+            "value": "Kas tõesti toetati neid palja aitähhi eest?"
+          },
+          {
+            "value": "Anna kümnekas, kuidas sa teda ikka lihtsalt aitähhiga minema saadad."
+          }
+        ],
+        "governments": [],
+        "synonymLangGroups": [
+          {
+            "lang": "est",
+            "synonyms": [
+              {
+                "wordLang": "est",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "aitüma"
+                  }
+                ]
+              },
+              {
+                "wordLang": "est",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "aituma"
+                  }
+                ]
+              },
+              {
+                "wordLang": "est",
+                "weight": 0.552,
+                "words": [
+                  {
+                    "wordValue": "tänusõnad"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "lang": "rus",
+            "synonyms": [
+              {
+                "wordLang": "rus",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "спасибо"
+                  }
+                ]
+              },
+              {
+                "wordLang": "rus",
+                "weight": 0.552,
+                "words": [
+                  {
+                    "wordValue": "благодарность"
+                  },
+                  {
+                    "wordValue": "слова благодарности"
+                  },
+                  {
+                    "wordValue": "слова признательности"
+                  },
+                  {
+                    "wordValue": "благодарности"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "lang": "ukr",
+            "synonyms": [
+              {
+                "wordLang": "ukr",
+                "weight": 0.552,
+                "words": [
+                  {
+                    "wordValue": "слова подяки"
+                  },
+                  {
+                    "wordValue": "слова вдячності"
+                  },
+                  {
+                    "wordValue": "подяка"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "wordRelationDetails": {
+      "level1WordRelationGroups": [],
+      "level2WordRelationGroups": [
+        {
+          "groupTypeLabel": "põhisõna (liitsõna järelosa)",
+          "members": null
+        },
+        {
+          "groupTypeLabel": "laiend (liitsõna esiosa)",
+          "members": null
+        },
+        {
+          "groupTypeLabel": "Liitsõnad järelosaga (põhisõna)",
+          "members": null
+        },
+        {
+          "groupTypeLabel": "Liitsõnad esiosaga (laiend)",
+          "members": null
+        }
+      ],
+      "level3WordRelationGroups": [
+        {
+          "groupTypeLabel": "Ühendid",
+          "members": null
+        },
+        {
+          "groupTypeLabel": "Veel sarnaseid sõnu",
+          "members": [
+            {
+              "wordValue": "aitüma"
+            },
+            {
+              "wordValue": "tänusõnad"
+            }
+          ]
+        },
+        {
+          "groupTypeLabel": "Võimalikud vasted",
+          "members": [
+            {
+              "wordValue": "спасибо"
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
