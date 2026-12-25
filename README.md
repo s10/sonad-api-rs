@@ -44,7 +44,7 @@ To use the dictionary in Claude Code:
 claude mcp add --transport http estonian http://127.0.0.1:8083/mcp
 ```
 
-The responses of Ekilex are kept in a SQLite file, in the container under `/data`. The server uses a response for 7 days and then asks Ekilex again. If Ekilex is down, it uses the old response.
+The responses of Ekilex are kept in the SQLite file `~/.local/share/sonad-api-rs/cache.sqlite`, in the container under `/data`. The server uses a response for 7 days and then asks Ekilex again. If Ekilex is down, it uses the old response.
 
 On the internet, run the server behind a proxy, and set `CLIENT_IP_SOURCE` to the header in which the proxy sends the client address. Without that setting, all users of the proxy share one limit of 60 requests per minute. For MCP, also set `MCP_ALLOWED_HOSTS` to the host name of the server, and let the proxy pass on the original `Host` header. `/mcp` refuses all other host names.
 
