@@ -1,0 +1,213 @@
+[
+  {
+    "wordId": 170100,
+    "wordClasses": [
+      "noomen"
+    ],
+    "wordForms": [
+      {
+        "inflectionType": "22e",
+        "code": "SgN",
+        "morphValue": "ainsuse nimetav",
+        "value": "house"
+      },
+      {
+        "inflectionType": "22e",
+        "code": "SgG",
+        "morphValue": "ainsuse omastav",
+        "value": "house'i"
+      },
+      {
+        "inflectionType": "22e",
+        "code": "SgP",
+        "morphValue": "ainsuse osastav",
+        "value": "house'i"
+      },
+      {
+        "inflectionType": "22e",
+        "code": "SgAdt",
+        "morphValue": "ainsuse suunduv e lühike sisseütlev",
+        "value": "house'i"
+      },
+      {
+        "inflectionType": "22e",
+        "code": "SgIll",
+        "morphValue": "ainsuse sisseütlev",
+        "value": "house'isse"
+      },
+      {
+        "inflectionType": "22e",
+        "code": "SgIn",
+        "morphValue": "ainsuse seesütlev",
+        "value": "house'is"
+      },
+      {
+        "inflectionType": "22e",
+        "code": "SgEl",
+        "morphValue": "ainsuse seestütlev",
+        "value": "house'ist"
+      },
+      {
+        "inflectionType": "22e",
+        "code": "SgAll",
+        "morphValue": "ainsuse alaleütlev",
+        "value": "house'ile"
+      },
+      {
+        "inflectionType": "22e",
+        "code": "SgAd",
+        "morphValue": "ainsuse alalütlev",
+        "value": "house'il"
+      },
+      {
+        "inflectionType": "22e",
+        "code": "SgAbl",
+        "morphValue": "ainsuse alaltütlev",
+        "value": "house'ilt"
+      },
+      {
+        "inflectionType": "22e",
+        "code": "SgTr",
+        "morphValue": "ainsuse saav",
+        "value": "house'iks"
+      },
+      {
+        "inflectionType": "22e",
+        "code": "SgTer",
+        "morphValue": "ainsuse rajav",
+        "value": "house'ini"
+      },
+      {
+        "inflectionType": "22e",
+        "code": "SgEs",
+        "morphValue": "ainsuse olev",
+        "value": "house'ina"
+      },
+      {
+        "inflectionType": "22e",
+        "code": "SgAb",
+        "morphValue": "ainsuse ilmaütlev",
+        "value": "house'ita"
+      },
+      {
+        "inflectionType": "22e",
+        "code": "SgKom",
+        "morphValue": "ainsuse kaasaütlev",
+        "value": "house'iga"
+      },
+      {
+        "inflectionType": "22e",
+        "code": "PlN",
+        "morphValue": "mitmuse nimetav",
+        "value": "house'id"
+      },
+      {
+        "inflectionType": "22e",
+        "code": "PlG",
+        "morphValue": "mitmuse omastav",
+        "value": "house'ide"
+      },
+      {
+        "inflectionType": "22e",
+        "code": "PlP",
+        "morphValue": "mitmuse osastav",
+        "value": "house'e,house'isid"
+      },
+      {
+        "inflectionType": "22e",
+        "code": "PlIll",
+        "morphValue": "mitmuse sisseütlev",
+        "value": "house'idesse,house'esse"
+      },
+      {
+        "inflectionType": "22e",
+        "code": "PlIn",
+        "morphValue": "mitmuse seesütlev",
+        "value": "house'ides,house'es"
+      },
+      {
+        "inflectionType": "22e",
+        "code": "PlEl",
+        "morphValue": "mitmuse seestütlev",
+        "value": "house'idest,house'est"
+      },
+      {
+        "inflectionType": "22e",
+        "code": "PlAll",
+        "morphValue": "mitmuse alaleütlev",
+        "value": "house'idele,house'ele"
+      },
+      {
+        "inflectionType": "22e",
+        "code": "PlAd",
+        "morphValue": "mitmuse alalütlev",
+        "value": "house'idel,house'el"
+      },
+      {
+        "inflectionType": "22e",
+        "code": "PlAbl",
+        "morphValue": "mitmuse alaltütlev",
+        "value": "house'idelt,house'elt"
+      },
+      {
+        "inflectionType": "22e",
+        "code": "PlTr",
+        "morphValue": "mitmuse saav",
+        "value": "house'ideks,house'eks"
+      },
+      {
+        "inflectionType": "22e",
+        "code": "PlTer",
+        "morphValue": "mitmuse rajav",
+        "value": "house'ideni"
+      },
+      {
+        "inflectionType": "22e",
+        "code": "PlEs",
+        "morphValue": "mitmuse olev",
+        "value": "house'idena"
+      },
+      {
+        "inflectionType": "22e",
+        "code": "PlAb",
+        "morphValue": "mitmuse ilmaütlev",
+        "value": "house'ideta"
+      },
+      {
+        "inflectionType": "22e",
+        "code": "PlKom",
+        "morphValue": "mitmuse kaasaütlev",
+        "value": "house'idega"
+      }
+    ],
+    "meanings": [
+      {
+        "lexemeId": 1176404,
+        "meaningId": 27231,
+        "definition": "1980. aastate alguses Chicagos alguse saanud elektrooniline tantsumuusika",
+        "partOfSpeech": [
+          {
+            "code": "s",
+            "value": "nimisõna, substantiiv"
+          }
+        ],
+        "rection": "",
+        "examples": [
+          "Tema looming varieerub neo-soul'ist, house'ist ja techno'st bassimuusika ning ambient'ini."
+        ],
+        "synonyms": [],
+        "translations": {
+          "rus": [
+            {
+              "words": "хаус-музыка",
+              "weight": 1
+            }
+          ]
+        }
+      }
+    ],
+    "similarWords": [
+      "penthouse"
+    ]
+  }
+]

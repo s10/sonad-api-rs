@@ -1,0 +1,268 @@
+[
+  {
+    "wordId": 241775,
+    "wordClasses": [
+      "noomen"
+    ],
+    "wordForms": [
+      {
+        "inflectionType": "22u",
+        "code": "SgN",
+        "morphValue": "ainsuse nimetav",
+        "value": "Tallinn"
+      },
+      {
+        "inflectionType": "22u",
+        "code": "SgG",
+        "morphValue": "ainsuse omastav",
+        "value": "Tallinna"
+      },
+      {
+        "inflectionType": "22u",
+        "code": "SgP",
+        "morphValue": "ainsuse osastav",
+        "value": "Tallinna"
+      },
+      {
+        "inflectionType": "22u",
+        "code": "SgAdt",
+        "morphValue": "ainsuse suunduv e lühike sisseütlev",
+        "value": "Tallinna"
+      },
+      {
+        "inflectionType": "22u",
+        "code": "SgIll",
+        "morphValue": "ainsuse sisseütlev",
+        "value": "Tallinnasse"
+      },
+      {
+        "inflectionType": "22u",
+        "code": "SgIn",
+        "morphValue": "ainsuse seesütlev",
+        "value": "Tallinnas"
+      },
+      {
+        "inflectionType": "22u",
+        "code": "SgEl",
+        "morphValue": "ainsuse seestütlev",
+        "value": "Tallinnast"
+      },
+      {
+        "inflectionType": "22u",
+        "code": "SgAll",
+        "morphValue": "ainsuse alaleütlev",
+        "value": "Tallinnale"
+      },
+      {
+        "inflectionType": "22u",
+        "code": "SgAd",
+        "morphValue": "ainsuse alalütlev",
+        "value": "Tallinnal"
+      },
+      {
+        "inflectionType": "22u",
+        "code": "SgAbl",
+        "morphValue": "ainsuse alaltütlev",
+        "value": "Tallinnalt"
+      },
+      {
+        "inflectionType": "22u",
+        "code": "SgTr",
+        "morphValue": "ainsuse saav",
+        "value": "Tallinnaks"
+      },
+      {
+        "inflectionType": "22u",
+        "code": "SgTer",
+        "morphValue": "ainsuse rajav",
+        "value": "Tallinnani"
+      },
+      {
+        "inflectionType": "22u",
+        "code": "SgEs",
+        "morphValue": "ainsuse olev",
+        "value": "Tallinnana"
+      },
+      {
+        "inflectionType": "22u",
+        "code": "SgAb",
+        "morphValue": "ainsuse ilmaütlev",
+        "value": "Tallinnata"
+      },
+      {
+        "inflectionType": "22u",
+        "code": "SgKom",
+        "morphValue": "ainsuse kaasaütlev",
+        "value": "Tallinnaga"
+      },
+      {
+        "inflectionType": "22u",
+        "code": "PlN",
+        "morphValue": "mitmuse nimetav",
+        "value": "Tallinnad"
+      },
+      {
+        "inflectionType": "22u",
+        "code": "PlG",
+        "morphValue": "mitmuse omastav",
+        "value": "Tallinnade"
+      },
+      {
+        "inflectionType": "22u",
+        "code": "PlP",
+        "morphValue": "mitmuse osastav",
+        "value": "Tallinnu,Tallinnasid"
+      },
+      {
+        "inflectionType": "22u",
+        "code": "PlIll",
+        "morphValue": "mitmuse sisseütlev",
+        "value": "Tallinnadesse,Tallinnusse"
+      },
+      {
+        "inflectionType": "22u",
+        "code": "PlIn",
+        "morphValue": "mitmuse seesütlev",
+        "value": "Tallinnades,Tallinnus"
+      },
+      {
+        "inflectionType": "22u",
+        "code": "PlEl",
+        "morphValue": "mitmuse seestütlev",
+        "value": "Tallinnadest,Tallinnust"
+      },
+      {
+        "inflectionType": "22u",
+        "code": "PlAll",
+        "morphValue": "mitmuse alaleütlev",
+        "value": "Tallinnadele,Tallinnule"
+      },
+      {
+        "inflectionType": "22u",
+        "code": "PlAd",
+        "morphValue": "mitmuse alalütlev",
+        "value": "Tallinnadel,Tallinnul"
+      },
+      {
+        "inflectionType": "22u",
+        "code": "PlAbl",
+        "morphValue": "mitmuse alaltütlev",
+        "value": "Tallinnadelt,Tallinnult"
+      },
+      {
+        "inflectionType": "22u",
+        "code": "PlTr",
+        "morphValue": "mitmuse saav",
+        "value": "Tallinnadeks,Tallinnuks"
+      },
+      {
+        "inflectionType": "22u",
+        "code": "PlTer",
+        "morphValue": "mitmuse rajav",
+        "value": "Tallinnadeni"
+      },
+      {
+        "inflectionType": "22u",
+        "code": "PlEs",
+        "morphValue": "mitmuse olev",
+        "value": "Tallinnadena"
+      },
+      {
+        "inflectionType": "22u",
+        "code": "PlAb",
+        "morphValue": "mitmuse ilmaütlev",
+        "value": "Tallinnadeta"
+      },
+      {
+        "inflectionType": "22u",
+        "code": "PlKom",
+        "morphValue": "mitmuse kaasaütlev",
+        "value": "Tallinnadega"
+      }
+    ],
+    "meanings": [
+      {
+        "lexemeId": 1355215,
+        "meaningId": 635566,
+        "definition": "linn Põhja-Eesti pankrannikul, Eesti pealinn, ühtlasi Harjumaa keskus",
+        "partOfSpeech": [
+          {
+            "code": "prop",
+            "value": "pärisnimi, prooprium"
+          }
+        ],
+        "rection": "",
+        "examples": [],
+        "synonyms": [
+          "Tln",
+          "Kilulinn"
+        ],
+        "translations": {
+          "deu": [
+            {
+              "words": "Tallinn",
+              "weight": 1
+            },
+            {
+              "words": "Reval",
+              "weight": 1
+            }
+          ],
+          "fin": [
+            {
+              "words": "Tallinna",
+              "weight": 1
+            }
+          ],
+          "qae": [
+            {
+              "words": "Räävoḷ",
+              "weight": 1
+            },
+            {
+              "words": "Räväl",
+              "weight": 1
+            },
+            {
+              "words": "Rävul",
+              "weight": 1
+            }
+          ],
+          "rus": [
+            {
+              "words": "Таллинн",
+              "weight": 1
+            },
+            {
+              "words": "Таллин",
+              "weight": 1
+            },
+            {
+              "words": "Ревель",
+              "weight": 1
+            },
+            {
+              "words": "столица кильки",
+              "weight": 0.7
+            }
+          ],
+          "swe": [
+            {
+              "words": "Reval",
+              "weight": 1
+            }
+          ],
+          "ukr": [
+            {
+              "words": "Таллінн",
+              "weight": 1
+            }
+          ]
+        }
+      }
+    ],
+    "similarWords": [
+      "Kilulinn"
+    ]
+  }
+]

@@ -1,6 +1,3 @@
-mod config;
-mod http;
-
 use std::error::Error;
 use std::process::ExitCode;
 use std::time::Duration;
@@ -10,7 +7,8 @@ use tokio::signal::unix::{SignalKind, signal};
 use tracing::level_filters::LevelFilter;
 use tracing_subscriber::EnvFilter;
 
-use crate::config::Config;
+use sonad_api::config::Config;
+use sonad_api::http;
 
 const DRAIN_LIMIT: Duration = Duration::from_secs(5);
 

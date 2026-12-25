@@ -1,0 +1,691 @@
+[
+  {
+    "word": {
+      "wordId": 162600,
+      "paradigms": [
+        {
+          "wordClass": "muutumatu",
+          "inflectionType": "41",
+          "forms": [
+            {
+              "id": 20328726,
+              "value": "eesti",
+              "morphCode": "ID",
+              "morphValue": "muutumatu sõna (indekl)"
+            }
+          ]
+        },
+        {
+          "wordClass": null,
+          "inflectionType": null,
+          "forms": [
+            {
+              "id": 22770510,
+              "value": "Eesti",
+              "morphCode": "??",
+              "morphValue": "määramatu vorm"
+            }
+          ]
+        }
+      ]
+    },
+    "lexemes": [
+      {
+        "lexemeId": 1159136,
+        "meaningId": 19193,
+        "datasetCode": "eki",
+        "pos": [
+          {
+            "code": "adjg",
+            "value": "täiendsõna"
+          }
+        ],
+        "meaning": {
+          "definitions": [
+            {
+              "value": "eestlaste või eesti keelega seotud"
+            },
+            {
+              "value": "eestlastega seotud"
+            }
+          ]
+        },
+        "usages": [
+          {
+            "value": "Kuidas eesti nimesid kirillitsas kirja panna?"
+          }
+        ],
+        "governments": [],
+        "synonymLangGroups": [
+          {
+            "lang": "eng",
+            "synonyms": [
+              {
+                "wordLang": "eng",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "Estonian"
+                  }
+                ]
+              },
+              {
+                "wordLang": "eng",
+                "weight": 0.7,
+                "words": [
+                  {
+                    "wordValue": "domestic"
+                  },
+                  {
+                    "wordValue": "local"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "lang": "fra",
+            "synonyms": [
+              {
+                "wordLang": "fra",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "estonien"
+                  }
+                ]
+              },
+              {
+                "wordLang": "fra",
+                "weight": 0.7,
+                "words": [
+                  {
+                    "wordValue": "du pays"
+                  },
+                  {
+                    "wordValue": "national"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "lang": "rus",
+            "synonyms": [
+              {
+                "wordLang": "rus",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "эстонский"
+                  }
+                ]
+              },
+              {
+                "wordLang": "rus",
+                "weight": 0.7,
+                "words": [
+                  {
+                    "wordValue": "отечественный"
+                  },
+                  {
+                    "wordValue": "местный"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "lang": "ukr",
+            "synonyms": [
+              {
+                "wordLang": "ukr",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "естонський"
+                  }
+                ]
+              },
+              {
+                "wordLang": "ukr",
+                "weight": 0.7,
+                "words": [
+                  {
+                    "wordValue": "місцевий"
+                  },
+                  {
+                    "wordValue": "вітчизняний"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "lang": "est",
+            "synonyms": [
+              {
+                "wordLang": "est",
+                "weight": 0.7,
+                "words": [
+                  {
+                    "wordValue": "kodumaine"
+                  },
+                  {
+                    "wordValue": "omamaine"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "wordRelationDetails": {
+      "level1WordRelationGroups": [],
+      "level2WordRelationGroups": [
+        {
+          "groupTypeLabel": "põhisõna (liitsõna järelosa)",
+          "members": null
+        },
+        {
+          "groupTypeLabel": "laiend (liitsõna esiosa)",
+          "members": null
+        },
+        {
+          "groupTypeLabel": "Liitsõnad järelosaga (põhisõna)",
+          "members": [
+            {
+              "wordValue": "Muinas-Eesti"
+            },
+            {
+              "wordValue": "mitte-eesti"
+            },
+            {
+              "wordValue": "puhteesti"
+            },
+            {
+              "wordValue": "väliseesti"
+            }
+          ]
+        },
+        {
+          "groupTypeLabel": "Liitsõnad esiosaga (laiend)",
+          "members": [
+            {
+              "wordValue": "eestipärane"
+            },
+            {
+              "wordValue": "eestirootslane"
+            },
+            {
+              "wordValue": "eestivenelane"
+            }
+          ]
+        }
+      ],
+      "level3WordRelationGroups": [
+        {
+          "groupTypeLabel": "Ühendid",
+          "members": null
+        },
+        {
+          "groupTypeLabel": "Veel sarnaseid sõnu",
+          "members": [
+            {
+              "wordValue": "Eesti"
+            },
+            {
+              "wordValue": "saksa"
+            },
+            {
+              "wordValue": "soome"
+            },
+            {
+              "wordValue": "eestivene"
+            },
+            {
+              "wordValue": "mitte-eesti"
+            },
+            {
+              "wordValue": "vene"
+            },
+            {
+              "wordValue": "vene"
+            }
+          ]
+        },
+        {
+          "groupTypeLabel": "Võimalikud vasted",
+          "members": [
+            {
+              "wordValue": "эстонский"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "word": {
+      "wordId": 162599,
+      "paradigms": [
+        {
+          "wordClass": "noomen",
+          "inflectionType": "16",
+          "forms": [
+            {
+              "id": 18923280,
+              "value": "Eesti",
+              "morphCode": "SgN",
+              "morphValue": "ainsuse nimetav"
+            },
+            {
+              "id": 18923281,
+              "value": "Eesti",
+              "morphCode": "SgG",
+              "morphValue": "ainsuse omastav"
+            },
+            {
+              "id": 18923282,
+              "value": "Eestit",
+              "morphCode": "SgP",
+              "morphValue": "ainsuse osastav"
+            },
+            {
+              "id": 18923283,
+              "value": "-",
+              "morphCode": "SgAdt",
+              "morphValue": "ainsuse suunduv e lühike sisseütlev"
+            },
+            {
+              "id": 18923284,
+              "value": "Eestisse",
+              "morphCode": "SgIll",
+              "morphValue": "ainsuse sisseütlev"
+            },
+            {
+              "id": 18923285,
+              "value": "Eestis",
+              "morphCode": "SgIn",
+              "morphValue": "ainsuse seesütlev"
+            },
+            {
+              "id": 18923286,
+              "value": "Eestist",
+              "morphCode": "SgEl",
+              "morphValue": "ainsuse seestütlev"
+            },
+            {
+              "id": 18923287,
+              "value": "Eestile",
+              "morphCode": "SgAll",
+              "morphValue": "ainsuse alaleütlev"
+            },
+            {
+              "id": 18923288,
+              "value": "Eestil",
+              "morphCode": "SgAd",
+              "morphValue": "ainsuse alalütlev"
+            },
+            {
+              "id": 18923289,
+              "value": "Eestilt",
+              "morphCode": "SgAbl",
+              "morphValue": "ainsuse alaltütlev"
+            },
+            {
+              "id": 18923290,
+              "value": "Eestiks",
+              "morphCode": "SgTr",
+              "morphValue": "ainsuse saav"
+            },
+            {
+              "id": 18923291,
+              "value": "Eestini",
+              "morphCode": "SgTer",
+              "morphValue": "ainsuse rajav"
+            },
+            {
+              "id": 18923292,
+              "value": "Eestina",
+              "morphCode": "SgEs",
+              "morphValue": "ainsuse olev"
+            },
+            {
+              "id": 18923293,
+              "value": "Eestita",
+              "morphCode": "SgAb",
+              "morphValue": "ainsuse ilmaütlev"
+            },
+            {
+              "id": 18923294,
+              "value": "Eestiga",
+              "morphCode": "SgKom",
+              "morphValue": "ainsuse kaasaütlev"
+            },
+            {
+              "id": 18923295,
+              "value": "Eestid",
+              "morphCode": "PlN",
+              "morphValue": "mitmuse nimetav"
+            },
+            {
+              "id": 18923296,
+              "value": "Eestide",
+              "morphCode": "PlG",
+              "morphValue": "mitmuse omastav"
+            },
+            {
+              "id": 18923297,
+              "value": "Eestisid",
+              "morphCode": "PlP",
+              "morphValue": "mitmuse osastav"
+            },
+            {
+              "id": 18923298,
+              "value": "Eestidesse",
+              "morphCode": "PlIll",
+              "morphValue": "mitmuse sisseütlev"
+            },
+            {
+              "id": 18923299,
+              "value": "Eestides",
+              "morphCode": "PlIn",
+              "morphValue": "mitmuse seesütlev"
+            },
+            {
+              "id": 18923300,
+              "value": "Eestidest",
+              "morphCode": "PlEl",
+              "morphValue": "mitmuse seestütlev"
+            },
+            {
+              "id": 18923301,
+              "value": "Eestidele",
+              "morphCode": "PlAll",
+              "morphValue": "mitmuse alaleütlev"
+            },
+            {
+              "id": 18923302,
+              "value": "Eestidel",
+              "morphCode": "PlAd",
+              "morphValue": "mitmuse alalütlev"
+            },
+            {
+              "id": 18923303,
+              "value": "Eestidelt",
+              "morphCode": "PlAbl",
+              "morphValue": "mitmuse alaltütlev"
+            },
+            {
+              "id": 18923304,
+              "value": "Eestideks",
+              "morphCode": "PlTr",
+              "morphValue": "mitmuse saav"
+            },
+            {
+              "id": 18923305,
+              "value": "Eestideni",
+              "morphCode": "PlTer",
+              "morphValue": "mitmuse rajav"
+            },
+            {
+              "id": 18923306,
+              "value": "Eestidena",
+              "morphCode": "PlEs",
+              "morphValue": "mitmuse olev"
+            },
+            {
+              "id": 18923307,
+              "value": "Eestideta",
+              "morphCode": "PlAb",
+              "morphValue": "mitmuse ilmaütlev"
+            },
+            {
+              "id": 18923308,
+              "value": "Eestidega",
+              "morphCode": "PlKom",
+              "morphValue": "mitmuse kaasaütlev"
+            }
+          ]
+        },
+        {
+          "wordClass": null,
+          "inflectionType": null,
+          "forms": [
+            {
+              "id": 22771326,
+              "value": "Eesti-",
+              "morphCode": "??",
+              "morphValue": "määramatu vorm"
+            }
+          ]
+        }
+      ]
+    },
+    "lexemes": [
+      {
+        "lexemeId": 1159134,
+        "meaningId": 19192,
+        "datasetCode": "eki",
+        "pos": [
+          {
+            "code": "prop",
+            "value": "pärisnimi, prooprium"
+          }
+        ],
+        "meaning": {
+          "definitions": [
+            {
+              "value": "riik Euroopas Läänemere ääres"
+            },
+            {
+              "value": "eestlaste asuala"
+            }
+          ]
+        },
+        "usages": [
+          {
+            "value": "Eesti kaitseväe ohvitser."
+          },
+          {
+            "value": "Eesti koondise kodumänge käis vaatamas suur hulk fänne."
+          },
+          {
+            "value": "Olen sündinud 1956. aastal Eestis."
+          }
+        ],
+        "governments": [],
+        "synonymLangGroups": [
+          {
+            "lang": "deu",
+            "synonyms": [
+              {
+                "wordLang": "deu",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "Estland"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "lang": "eng",
+            "synonyms": [
+              {
+                "wordLang": "eng",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "Estonia"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "lang": "est",
+            "synonyms": [
+              {
+                "wordLang": "est",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "Eestimaa"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "lang": "fin",
+            "synonyms": [
+              {
+                "wordLang": "fin",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "Viro"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "lang": "fra",
+            "synonyms": [
+              {
+                "wordLang": "fra",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "Estonie"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "lang": "lav",
+            "synonyms": [
+              {
+                "wordLang": "lav",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "Igaunija"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "lang": "liv",
+            "synonyms": [
+              {
+                "wordLang": "liv",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "Ēstimō"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "lang": "rus",
+            "synonyms": [
+              {
+                "wordLang": "rus",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "Эстония"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "lang": "ukr",
+            "synonyms": [
+              {
+                "wordLang": "ukr",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "Естонія"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "wordRelationDetails": {
+      "level1WordRelationGroups": [],
+      "level2WordRelationGroups": [
+        {
+          "groupTypeLabel": "põhisõna (liitsõna järelosa)",
+          "members": null
+        },
+        {
+          "groupTypeLabel": "laiend (liitsõna esiosa)",
+          "members": null
+        },
+        {
+          "groupTypeLabel": "Liitsõnad järelosaga (põhisõna)",
+          "members": null
+        },
+        {
+          "groupTypeLabel": "Liitsõnad esiosaga (laiend)",
+          "members": [
+            {
+              "wordValue": "Eesti-aegne"
+            },
+            {
+              "wordValue": "Eesti-poolne"
+            },
+            {
+              "wordValue": "Eesti-suurune"
+            },
+            {
+              "wordValue": "Eesti-vaenulik"
+            }
+          ]
+        }
+      ],
+      "level3WordRelationGroups": [
+        {
+          "groupTypeLabel": "Ühendid",
+          "members": [
+            {
+              "wordValue": "Eesti hobune"
+            }
+          ]
+        },
+        {
+          "groupTypeLabel": "Veel sarnaseid sõnu",
+          "members": [
+            {
+              "wordValue": "eesti"
+            }
+          ]
+        },
+        {
+          "groupTypeLabel": "Võimalikud vasted",
+          "members": [
+            {
+              "wordValue": "Эстония"
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

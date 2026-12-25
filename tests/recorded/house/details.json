@@ -1,0 +1,914 @@
+[
+  {
+    "word": {
+      "wordId": 170100,
+      "paradigms": [
+        {
+          "wordClass": "noomen",
+          "inflectionType": "22e",
+          "forms": [
+            {
+              "id": 22251285,
+              "value": "house",
+              "morphCode": "SgN",
+              "morphValue": "ainsuse nimetav"
+            },
+            {
+              "id": 22251286,
+              "value": "house'i",
+              "morphCode": "SgG",
+              "morphValue": "ainsuse omastav"
+            },
+            {
+              "id": 22251287,
+              "value": "house'i",
+              "morphCode": "SgP",
+              "morphValue": "ainsuse osastav"
+            },
+            {
+              "id": 22251288,
+              "value": "house'i",
+              "morphCode": "SgAdt",
+              "morphValue": "ainsuse suunduv e lühike sisseütlev"
+            },
+            {
+              "id": 22251289,
+              "value": "house'isse",
+              "morphCode": "SgIll",
+              "morphValue": "ainsuse sisseütlev"
+            },
+            {
+              "id": 22251290,
+              "value": "house'is",
+              "morphCode": "SgIn",
+              "morphValue": "ainsuse seesütlev"
+            },
+            {
+              "id": 22251291,
+              "value": "house'ist",
+              "morphCode": "SgEl",
+              "morphValue": "ainsuse seestütlev"
+            },
+            {
+              "id": 22251292,
+              "value": "house'ile",
+              "morphCode": "SgAll",
+              "morphValue": "ainsuse alaleütlev"
+            },
+            {
+              "id": 22251293,
+              "value": "house'il",
+              "morphCode": "SgAd",
+              "morphValue": "ainsuse alalütlev"
+            },
+            {
+              "id": 22251294,
+              "value": "house'ilt",
+              "morphCode": "SgAbl",
+              "morphValue": "ainsuse alaltütlev"
+            },
+            {
+              "id": 22251295,
+              "value": "house'iks",
+              "morphCode": "SgTr",
+              "morphValue": "ainsuse saav"
+            },
+            {
+              "id": 22251296,
+              "value": "house'ini",
+              "morphCode": "SgTer",
+              "morphValue": "ainsuse rajav"
+            },
+            {
+              "id": 22251297,
+              "value": "house'ina",
+              "morphCode": "SgEs",
+              "morphValue": "ainsuse olev"
+            },
+            {
+              "id": 22251298,
+              "value": "house'ita",
+              "morphCode": "SgAb",
+              "morphValue": "ainsuse ilmaütlev"
+            },
+            {
+              "id": 22251299,
+              "value": "house'iga",
+              "morphCode": "SgKom",
+              "morphValue": "ainsuse kaasaütlev"
+            },
+            {
+              "id": 22251300,
+              "value": "house'id",
+              "morphCode": "PlN",
+              "morphValue": "mitmuse nimetav"
+            },
+            {
+              "id": 22251301,
+              "value": "house'ide",
+              "morphCode": "PlG",
+              "morphValue": "mitmuse omastav"
+            },
+            {
+              "id": 22251302,
+              "value": "house'e",
+              "morphCode": "PlP",
+              "morphValue": "mitmuse osastav"
+            },
+            {
+              "id": 22251303,
+              "value": "house'isid",
+              "morphCode": "PlP",
+              "morphValue": "mitmuse osastav"
+            },
+            {
+              "id": 22251304,
+              "value": "house'idesse",
+              "morphCode": "PlIll",
+              "morphValue": "mitmuse sisseütlev"
+            },
+            {
+              "id": 22251305,
+              "value": "house'esse",
+              "morphCode": "PlIll",
+              "morphValue": "mitmuse sisseütlev"
+            },
+            {
+              "id": 22251306,
+              "value": "house'ides",
+              "morphCode": "PlIn",
+              "morphValue": "mitmuse seesütlev"
+            },
+            {
+              "id": 22251307,
+              "value": "house'es",
+              "morphCode": "PlIn",
+              "morphValue": "mitmuse seesütlev"
+            },
+            {
+              "id": 22251308,
+              "value": "house'idest",
+              "morphCode": "PlEl",
+              "morphValue": "mitmuse seestütlev"
+            },
+            {
+              "id": 22251309,
+              "value": "house'est",
+              "morphCode": "PlEl",
+              "morphValue": "mitmuse seestütlev"
+            },
+            {
+              "id": 22251310,
+              "value": "house'idele",
+              "morphCode": "PlAll",
+              "morphValue": "mitmuse alaleütlev"
+            },
+            {
+              "id": 22251311,
+              "value": "house'ele",
+              "morphCode": "PlAll",
+              "morphValue": "mitmuse alaleütlev"
+            },
+            {
+              "id": 22251312,
+              "value": "house'idel",
+              "morphCode": "PlAd",
+              "morphValue": "mitmuse alalütlev"
+            },
+            {
+              "id": 22251313,
+              "value": "house'el",
+              "morphCode": "PlAd",
+              "morphValue": "mitmuse alalütlev"
+            },
+            {
+              "id": 22251314,
+              "value": "house'idelt",
+              "morphCode": "PlAbl",
+              "morphValue": "mitmuse alaltütlev"
+            },
+            {
+              "id": 22251315,
+              "value": "house'elt",
+              "morphCode": "PlAbl",
+              "morphValue": "mitmuse alaltütlev"
+            },
+            {
+              "id": 22251316,
+              "value": "house'ideks",
+              "morphCode": "PlTr",
+              "morphValue": "mitmuse saav"
+            },
+            {
+              "id": 22251317,
+              "value": "house'eks",
+              "morphCode": "PlTr",
+              "morphValue": "mitmuse saav"
+            },
+            {
+              "id": 22251318,
+              "value": "house'ideni",
+              "morphCode": "PlTer",
+              "morphValue": "mitmuse rajav"
+            },
+            {
+              "id": 22251319,
+              "value": "house'idena",
+              "morphCode": "PlEs",
+              "morphValue": "mitmuse olev"
+            },
+            {
+              "id": 22251320,
+              "value": "house'ideta",
+              "morphCode": "PlAb",
+              "morphValue": "mitmuse ilmaütlev"
+            },
+            {
+              "id": 22251321,
+              "value": "house'idega",
+              "morphCode": "PlKom",
+              "morphValue": "mitmuse kaasaütlev"
+            }
+          ]
+        }
+      ]
+    },
+    "lexemes": [
+      {
+        "lexemeId": 1176404,
+        "meaningId": 27231,
+        "datasetCode": "eki",
+        "pos": [
+          {
+            "code": "s",
+            "value": "nimisõna, substantiiv"
+          }
+        ],
+        "meaning": {
+          "definitions": [
+            {
+              "value": "1980. aastate alguses Chicagos alguse saanud elektrooniline tantsumuusika"
+            }
+          ]
+        },
+        "usages": [
+          {
+            "value": "Tema looming varieerub neo-soul'ist, house'ist ja techno'st bassimuusika ning ambient'ini."
+          }
+        ],
+        "governments": [],
+        "synonymLangGroups": [
+          {
+            "lang": "rus",
+            "synonyms": [
+              {
+                "wordLang": "rus",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "хаус-музыка"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "wordRelationDetails": {
+      "level1WordRelationGroups": [],
+      "level2WordRelationGroups": [
+        {
+          "groupTypeLabel": "põhisõna (liitsõna järelosa)",
+          "members": null
+        },
+        {
+          "groupTypeLabel": "laiend (liitsõna esiosa)",
+          "members": null
+        },
+        {
+          "groupTypeLabel": "Liitsõnad järelosaga (põhisõna)",
+          "members": null
+        },
+        {
+          "groupTypeLabel": "Liitsõnad esiosaga (laiend)",
+          "members": null
+        }
+      ],
+      "level3WordRelationGroups": [
+        {
+          "groupTypeLabel": "Ühendid",
+          "members": null
+        },
+        {
+          "groupTypeLabel": "Veel sarnaseid sõnu",
+          "members": [
+            {
+              "wordValue": "penthouse"
+            }
+          ]
+        },
+        {
+          "groupTypeLabel": "Võimalikud vasted",
+          "members": [
+            {
+              "wordValue": "хаус-музыка"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "word": {
+      "wordId": 1188445
+    },
+    "lexemes": [
+      {
+        "lexemeId": 3321877,
+        "meaningId": 60873,
+        "datasetCode": "eki",
+        "pos": [
+          {
+            "code": "s",
+            "value": "nimisõna, substantiiv"
+          }
+        ],
+        "meaning": {
+          "definitions": [
+            {
+              "value": "hoone inimestele elamiseks, töötamiseks, nende teenindamiseks vms"
+            },
+            {
+              "value": "hoone, kus inimesed elavad või töötavad"
+            }
+          ]
+        },
+        "usages": [],
+        "governments": [],
+        "synonymLangGroups": [
+          {
+            "lang": "eng",
+            "synonyms": [
+              {
+                "wordLang": "eng",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "building"
+                  }
+                ]
+              },
+              {
+                "wordLang": "eng",
+                "weight": 0.8357,
+                "words": [
+                  {
+                    "wordValue": "building"
+                  }
+                ]
+              },
+              {
+                "wordLang": "eng",
+                "weight": 0.9,
+                "words": [
+                  {
+                    "wordValue": "building"
+                  }
+                ]
+              },
+              {
+                "wordLang": "eng",
+                "weight": 0.9,
+                "words": [
+                  {
+                    "wordValue": "residential building"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "lang": "est",
+            "synonyms": [
+              {
+                "wordLang": "est",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "maja"
+                  }
+                ]
+              },
+              {
+                "wordLang": "est",
+                "weight": 0.8357,
+                "words": [
+                  {
+                    "wordValue": "hoone"
+                  }
+                ]
+              },
+              {
+                "wordLang": "est",
+                "weight": 0.9,
+                "words": [
+                  {
+                    "wordValue": "ehitis"
+                  },
+                  {
+                    "wordValue": "ehitus"
+                  }
+                ]
+              },
+              {
+                "wordLang": "est",
+                "weight": 0.9,
+                "words": [
+                  {
+                    "wordValue": "tare"
+                  }
+                ]
+              },
+              {
+                "wordLang": "est",
+                "weight": 0.9,
+                "words": [
+                  {
+                    "wordValue": "koda"
+                  }
+                ]
+              },
+              {
+                "wordLang": "est",
+                "weight": 0.9,
+                "words": [
+                  {
+                    "wordValue": "elamu"
+                  },
+                  {
+                    "wordValue": "eluhoone"
+                  },
+                  {
+                    "wordValue": "elumaja"
+                  },
+                  {
+                    "wordValue": "tuba"
+                  }
+                ]
+              },
+              {
+                "wordLang": "est",
+                "weight": 0.7,
+                "words": [
+                  {
+                    "wordValue": "majake"
+                  },
+                  {
+                    "wordValue": "majakene"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "lang": "fra",
+            "synonyms": [
+              {
+                "wordLang": "fra",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "maison"
+                  }
+                ]
+              },
+              {
+                "wordLang": "fra",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "immeuble"
+                  }
+                ]
+              },
+              {
+                "wordLang": "fra",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "bâtiment"
+                  }
+                ]
+              },
+              {
+                "wordLang": "fra",
+                "weight": 0.8357,
+                "words": [
+                  {
+                    "wordValue": "bâtiment"
+                  }
+                ]
+              },
+              {
+                "wordLang": "fra",
+                "weight": 0.9,
+                "words": [
+                  {
+                    "wordValue": "bâtiment"
+                  },
+                  {
+                    "wordValue": "construction"
+                  },
+                  {
+                    "wordValue": "édifice"
+                  }
+                ]
+              },
+              {
+                "wordLang": "fra",
+                "weight": 0.9,
+                "words": [
+                  {
+                    "wordValue": "maison (d'habitation)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "lang": "rus",
+            "synonyms": [
+              {
+                "wordLang": "rus",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "дом"
+                  }
+                ]
+              },
+              {
+                "wordLang": "rus",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "домик"
+                  }
+                ]
+              },
+              {
+                "wordLang": "rus",
+                "weight": 0.8357,
+                "words": [
+                  {
+                    "wordValue": "постройка"
+                  },
+                  {
+                    "wordValue": "здание"
+                  },
+                  {
+                    "wordValue": "строение"
+                  }
+                ]
+              },
+              {
+                "wordLang": "rus",
+                "weight": 0.9,
+                "words": [
+                  {
+                    "wordValue": "стройка"
+                  },
+                  {
+                    "wordValue": "постройка"
+                  },
+                  {
+                    "wordValue": "сооружение"
+                  },
+                  {
+                    "wordValue": "здание"
+                  },
+                  {
+                    "wordValue": "строение"
+                  }
+                ]
+              },
+              {
+                "wordLang": "rus",
+                "weight": 0.9,
+                "words": [
+                  {
+                    "wordValue": "избушка"
+                  },
+                  {
+                    "wordValue": "теремок"
+                  },
+                  {
+                    "wordValue": "изба"
+                  },
+                  {
+                    "wordValue": "терем"
+                  },
+                  {
+                    "wordValue": "хата"
+                  }
+                ]
+              },
+              {
+                "wordLang": "rus",
+                "weight": 0.9,
+                "words": [
+                  {
+                    "wordValue": "очаг"
+                  },
+                  {
+                    "wordValue": "пенаты"
+                  },
+                  {
+                    "wordValue": "пепелище"
+                  },
+                  {
+                    "wordValue": "дом"
+                  }
+                ]
+              },
+              {
+                "wordLang": "rus",
+                "weight": 0.9,
+                "words": [
+                  {
+                    "wordValue": "жильё"
+                  },
+                  {
+                    "wordValue": "жилище"
+                  },
+                  {
+                    "wordValue": "жилой дом"
+                  },
+                  {
+                    "wordValue": "жилое здание"
+                  },
+                  {
+                    "wordValue": "жилая постройка"
+                  },
+                  {
+                    "wordValue": "изба"
+                  }
+                ]
+              },
+              {
+                "wordLang": "rus",
+                "weight": 0.7,
+                "words": [
+                  {
+                    "wordValue": "домик"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "lang": "ukr",
+            "synonyms": [
+              {
+                "wordLang": "ukr",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "будинок"
+                  }
+                ]
+              },
+              {
+                "wordLang": "ukr",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "дім"
+                  }
+                ]
+              },
+              {
+                "wordLang": "ukr",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "хата"
+                  }
+                ]
+              },
+              {
+                "wordLang": "ukr",
+                "weight": 0.8357,
+                "words": [
+                  {
+                    "wordValue": "будинок"
+                  },
+                  {
+                    "wordValue": "будівля"
+                  },
+                  {
+                    "wordValue": "будова"
+                  }
+                ]
+              },
+              {
+                "wordLang": "ukr",
+                "weight": 0.9,
+                "words": [
+                  {
+                    "wordValue": "будівля"
+                  },
+                  {
+                    "wordValue": "споруда"
+                  },
+                  {
+                    "wordValue": "будова"
+                  },
+                  {
+                    "wordValue": "будинок"
+                  }
+                ]
+              },
+              {
+                "wordLang": "ukr",
+                "weight": 0.9,
+                "words": [
+                  {
+                    "wordValue": "оселя"
+                  },
+                  {
+                    "wordValue": "житловий будинок"
+                  },
+                  {
+                    "wordValue": "житло"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "lexemeId": 3321881,
+        "meaningId": 60875,
+        "datasetCode": "eki",
+        "pos": [
+          {
+            "code": "s",
+            "value": "nimisõna, substantiiv"
+          }
+        ],
+        "meaning": {
+          "definitions": [
+            {
+              "value": "(restorani vms asutuse, selle töötajate kohta)"
+            },
+            {
+              "value": "teatud asutus koos vastava hoonega"
+            }
+          ]
+        },
+        "usages": [],
+        "governments": [],
+        "synonymLangGroups": [
+          {
+            "lang": "est",
+            "synonyms": [
+              {
+                "wordLang": "est",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "maja"
+                  }
+                ]
+              },
+              {
+                "wordLang": "est",
+                "weight": 0.7,
+                "words": [
+                  {
+                    "wordValue": "koht"
+                  },
+                  {
+                    "wordValue": "paik"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "lang": "fra",
+            "synonyms": [
+              {
+                "wordLang": "fra",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "maison"
+                  }
+                ]
+              },
+              {
+                "wordLang": "fra",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "établissement"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "lang": "rus",
+            "synonyms": [
+              {
+                "wordLang": "rus",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "дом"
+                  }
+                ]
+              },
+              {
+                "wordLang": "rus",
+                "weight": 0.7,
+                "words": [
+                  {
+                    "wordValue": "место"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "lang": "ukr",
+            "synonyms": [
+              {
+                "wordLang": "ukr",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "будинок"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "lang": "eng",
+            "synonyms": [
+              {
+                "wordLang": "eng",
+                "weight": 0.7,
+                "words": [
+                  {
+                    "wordValue": "place"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "wordRelationDetails": {
+      "level1WordRelationGroups": [],
+      "level2WordRelationGroups": [
+        {
+          "groupTypeLabel": "põhisõna (liitsõna järelosa)",
+          "members": null
+        },
+        {
+          "groupTypeLabel": "laiend (liitsõna esiosa)",
+          "members": null
+        },
+        {
+          "groupTypeLabel": "Liitsõnad järelosaga (põhisõna)",
+          "members": null
+        },
+        {
+          "groupTypeLabel": "Liitsõnad esiosaga (laiend)",
+          "members": null
+        }
+      ],
+      "level3WordRelationGroups": [
+        {
+          "groupTypeLabel": "Ühendid",
+          "members": null
+        },
+        {
+          "groupTypeLabel": "Veel sarnaseid sõnu",
+          "members": null
+        },
+        {
+          "groupTypeLabel": "Võimalikud vasted",
+          "members": null
+        }
+      ]
+    }
+  }
+]

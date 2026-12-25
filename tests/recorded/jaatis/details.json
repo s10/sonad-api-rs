@@ -1,0 +1,811 @@
+[
+  {
+    "word": {
+      "wordId": 175576,
+      "paradigms": [
+        {
+          "wordClass": "noomen",
+          "inflectionType": "11",
+          "forms": [
+            {
+              "id": 12344065,
+              "value": "jäätis",
+              "morphCode": "SgN",
+              "morphValue": "ainsuse nimetav"
+            },
+            {
+              "id": 12344066,
+              "value": "jäätise",
+              "morphCode": "SgG",
+              "morphValue": "ainsuse omastav"
+            },
+            {
+              "id": 12344067,
+              "value": "jäätist",
+              "morphCode": "SgP",
+              "morphValue": "ainsuse osastav"
+            },
+            {
+              "id": 12344068,
+              "value": "jäätisse",
+              "morphCode": "SgAdt",
+              "morphValue": "ainsuse suunduv e lühike sisseütlev"
+            },
+            {
+              "id": 12344069,
+              "value": "jäätisesse",
+              "morphCode": "SgIll",
+              "morphValue": "ainsuse sisseütlev"
+            },
+            {
+              "id": 12344070,
+              "value": "jäätises",
+              "morphCode": "SgIn",
+              "morphValue": "ainsuse seesütlev"
+            },
+            {
+              "id": 12344071,
+              "value": "jäätisest",
+              "morphCode": "SgEl",
+              "morphValue": "ainsuse seestütlev"
+            },
+            {
+              "id": 12344072,
+              "value": "jäätisele",
+              "morphCode": "SgAll",
+              "morphValue": "ainsuse alaleütlev"
+            },
+            {
+              "id": 12344073,
+              "value": "jäätisel",
+              "morphCode": "SgAd",
+              "morphValue": "ainsuse alalütlev"
+            },
+            {
+              "id": 12344074,
+              "value": "jäätiselt",
+              "morphCode": "SgAbl",
+              "morphValue": "ainsuse alaltütlev"
+            },
+            {
+              "id": 12344075,
+              "value": "jäätiseks",
+              "morphCode": "SgTr",
+              "morphValue": "ainsuse saav"
+            },
+            {
+              "id": 12344076,
+              "value": "jäätiseni",
+              "morphCode": "SgTer",
+              "morphValue": "ainsuse rajav"
+            },
+            {
+              "id": 12344077,
+              "value": "jäätisena",
+              "morphCode": "SgEs",
+              "morphValue": "ainsuse olev"
+            },
+            {
+              "id": 12344078,
+              "value": "jäätiseta",
+              "morphCode": "SgAb",
+              "morphValue": "ainsuse ilmaütlev"
+            },
+            {
+              "id": 12344079,
+              "value": "jäätisega",
+              "morphCode": "SgKom",
+              "morphValue": "ainsuse kaasaütlev"
+            },
+            {
+              "id": 12344080,
+              "value": "jäätised",
+              "morphCode": "PlN",
+              "morphValue": "mitmuse nimetav"
+            },
+            {
+              "id": 12344081,
+              "value": "jäätiste",
+              "morphCode": "PlG",
+              "morphValue": "mitmuse omastav"
+            },
+            {
+              "id": 12344082,
+              "value": "jäätisi",
+              "morphCode": "PlP",
+              "morphValue": "mitmuse osastav"
+            },
+            {
+              "id": 12344083,
+              "value": "jäätistesse",
+              "morphCode": "PlIll",
+              "morphValue": "mitmuse sisseütlev"
+            },
+            {
+              "id": 12344084,
+              "value": "jäätisisse",
+              "morphCode": "PlIll",
+              "morphValue": "mitmuse sisseütlev"
+            },
+            {
+              "id": 12344085,
+              "value": "jäätistes",
+              "morphCode": "PlIn",
+              "morphValue": "mitmuse seesütlev"
+            },
+            {
+              "id": 12344086,
+              "value": "jäätisis",
+              "morphCode": "PlIn",
+              "morphValue": "mitmuse seesütlev"
+            },
+            {
+              "id": 12344087,
+              "value": "jäätistest",
+              "morphCode": "PlEl",
+              "morphValue": "mitmuse seestütlev"
+            },
+            {
+              "id": 12344088,
+              "value": "jäätisist",
+              "morphCode": "PlEl",
+              "morphValue": "mitmuse seestütlev"
+            },
+            {
+              "id": 12344089,
+              "value": "jäätistele",
+              "morphCode": "PlAll",
+              "morphValue": "mitmuse alaleütlev"
+            },
+            {
+              "id": 12344090,
+              "value": "jäätisile",
+              "morphCode": "PlAll",
+              "morphValue": "mitmuse alaleütlev"
+            },
+            {
+              "id": 12344091,
+              "value": "jäätistel",
+              "morphCode": "PlAd",
+              "morphValue": "mitmuse alalütlev"
+            },
+            {
+              "id": 12344092,
+              "value": "jäätisil",
+              "morphCode": "PlAd",
+              "morphValue": "mitmuse alalütlev"
+            },
+            {
+              "id": 12344093,
+              "value": "jäätistelt",
+              "morphCode": "PlAbl",
+              "morphValue": "mitmuse alaltütlev"
+            },
+            {
+              "id": 12344094,
+              "value": "jäätisilt",
+              "morphCode": "PlAbl",
+              "morphValue": "mitmuse alaltütlev"
+            },
+            {
+              "id": 12344095,
+              "value": "jäätisteks",
+              "morphCode": "PlTr",
+              "morphValue": "mitmuse saav"
+            },
+            {
+              "id": 12344096,
+              "value": "jäätisiks",
+              "morphCode": "PlTr",
+              "morphValue": "mitmuse saav"
+            },
+            {
+              "id": 12344097,
+              "value": "jäätisteni",
+              "morphCode": "PlTer",
+              "morphValue": "mitmuse rajav"
+            },
+            {
+              "id": 12344098,
+              "value": "jäätistena",
+              "morphCode": "PlEs",
+              "morphValue": "mitmuse olev"
+            },
+            {
+              "id": 12344099,
+              "value": "jäätisteta",
+              "morphCode": "PlAb",
+              "morphValue": "mitmuse ilmaütlev"
+            },
+            {
+              "id": 12344100,
+              "value": "jäätistega",
+              "morphCode": "PlKom",
+              "morphValue": "mitmuse kaasaütlev"
+            }
+          ]
+        },
+        {
+          "wordClass": "noomen",
+          "inflectionType": "9",
+          "forms": [
+            {
+              "id": 12344065,
+              "value": "jäätis",
+              "morphCode": "SgN",
+              "morphValue": "ainsuse nimetav"
+            },
+            {
+              "id": 12344066,
+              "value": "jäätise",
+              "morphCode": "SgG",
+              "morphValue": "ainsuse omastav"
+            },
+            {
+              "id": 12344067,
+              "value": "jäätist",
+              "morphCode": "SgP",
+              "morphValue": "ainsuse osastav"
+            },
+            {
+              "id": 12344104,
+              "value": "-",
+              "morphCode": "SgAdt",
+              "morphValue": "ainsuse suunduv e lühike sisseütlev"
+            },
+            {
+              "id": 12344069,
+              "value": "jäätisesse",
+              "morphCode": "SgIll",
+              "morphValue": "ainsuse sisseütlev"
+            },
+            {
+              "id": 12344070,
+              "value": "jäätises",
+              "morphCode": "SgIn",
+              "morphValue": "ainsuse seesütlev"
+            },
+            {
+              "id": 12344071,
+              "value": "jäätisest",
+              "morphCode": "SgEl",
+              "morphValue": "ainsuse seestütlev"
+            },
+            {
+              "id": 12344072,
+              "value": "jäätisele",
+              "morphCode": "SgAll",
+              "morphValue": "ainsuse alaleütlev"
+            },
+            {
+              "id": 12344073,
+              "value": "jäätisel",
+              "morphCode": "SgAd",
+              "morphValue": "ainsuse alalütlev"
+            },
+            {
+              "id": 12344074,
+              "value": "jäätiselt",
+              "morphCode": "SgAbl",
+              "morphValue": "ainsuse alaltütlev"
+            },
+            {
+              "id": 12344075,
+              "value": "jäätiseks",
+              "morphCode": "SgTr",
+              "morphValue": "ainsuse saav"
+            },
+            {
+              "id": 12344076,
+              "value": "jäätiseni",
+              "morphCode": "SgTer",
+              "morphValue": "ainsuse rajav"
+            },
+            {
+              "id": 12344077,
+              "value": "jäätisena",
+              "morphCode": "SgEs",
+              "morphValue": "ainsuse olev"
+            },
+            {
+              "id": 12344078,
+              "value": "jäätiseta",
+              "morphCode": "SgAb",
+              "morphValue": "ainsuse ilmaütlev"
+            },
+            {
+              "id": 12344079,
+              "value": "jäätisega",
+              "morphCode": "SgKom",
+              "morphValue": "ainsuse kaasaütlev"
+            },
+            {
+              "id": 12344080,
+              "value": "jäätised",
+              "morphCode": "PlN",
+              "morphValue": "mitmuse nimetav"
+            },
+            {
+              "id": 12344081,
+              "value": "jäätiste",
+              "morphCode": "PlG",
+              "morphValue": "mitmuse omastav"
+            },
+            {
+              "id": 12344118,
+              "value": "jäätiseid",
+              "morphCode": "PlP",
+              "morphValue": "mitmuse osastav"
+            },
+            {
+              "id": 12344083,
+              "value": "jäätistesse",
+              "morphCode": "PlIll",
+              "morphValue": "mitmuse sisseütlev"
+            },
+            {
+              "id": 12344120,
+              "value": "jäätiseisse",
+              "morphCode": "PlIll",
+              "morphValue": "mitmuse sisseütlev"
+            },
+            {
+              "id": 12344085,
+              "value": "jäätistes",
+              "morphCode": "PlIn",
+              "morphValue": "mitmuse seesütlev"
+            },
+            {
+              "id": 12344122,
+              "value": "jäätiseis",
+              "morphCode": "PlIn",
+              "morphValue": "mitmuse seesütlev"
+            },
+            {
+              "id": 12344087,
+              "value": "jäätistest",
+              "morphCode": "PlEl",
+              "morphValue": "mitmuse seestütlev"
+            },
+            {
+              "id": 12344124,
+              "value": "jäätiseist",
+              "morphCode": "PlEl",
+              "morphValue": "mitmuse seestütlev"
+            },
+            {
+              "id": 12344089,
+              "value": "jäätistele",
+              "morphCode": "PlAll",
+              "morphValue": "mitmuse alaleütlev"
+            },
+            {
+              "id": 12344126,
+              "value": "jäätiseile",
+              "morphCode": "PlAll",
+              "morphValue": "mitmuse alaleütlev"
+            },
+            {
+              "id": 12344091,
+              "value": "jäätistel",
+              "morphCode": "PlAd",
+              "morphValue": "mitmuse alalütlev"
+            },
+            {
+              "id": 12344128,
+              "value": "jäätiseil",
+              "morphCode": "PlAd",
+              "morphValue": "mitmuse alalütlev"
+            },
+            {
+              "id": 12344093,
+              "value": "jäätistelt",
+              "morphCode": "PlAbl",
+              "morphValue": "mitmuse alaltütlev"
+            },
+            {
+              "id": 12344130,
+              "value": "jäätiseilt",
+              "morphCode": "PlAbl",
+              "morphValue": "mitmuse alaltütlev"
+            },
+            {
+              "id": 12344095,
+              "value": "jäätisteks",
+              "morphCode": "PlTr",
+              "morphValue": "mitmuse saav"
+            },
+            {
+              "id": 12344132,
+              "value": "jäätiseiks",
+              "morphCode": "PlTr",
+              "morphValue": "mitmuse saav"
+            },
+            {
+              "id": 12344097,
+              "value": "jäätisteni",
+              "morphCode": "PlTer",
+              "morphValue": "mitmuse rajav"
+            },
+            {
+              "id": 12344098,
+              "value": "jäätistena",
+              "morphCode": "PlEs",
+              "morphValue": "mitmuse olev"
+            },
+            {
+              "id": 12344099,
+              "value": "jäätisteta",
+              "morphCode": "PlAb",
+              "morphValue": "mitmuse ilmaütlev"
+            },
+            {
+              "id": 12344100,
+              "value": "jäätistega",
+              "morphCode": "PlKom",
+              "morphValue": "mitmuse kaasaütlev"
+            }
+          ]
+        }
+      ]
+    },
+    "lexemes": [
+      {
+        "lexemeId": 1190370,
+        "meaningId": 33206,
+        "datasetCode": "eki",
+        "pos": [
+          {
+            "code": "s",
+            "value": "nimisõna, substantiiv"
+          }
+        ],
+        "meaning": {
+          "definitions": [
+            {
+              "value": "koorest, piimast või puuviljamahlast mitmesuguste maitselisanditega valmistatud külmutatud maiustus"
+            },
+            {
+              "value": "väga külm magus toit, mis on tehtud piimast või koorest"
+            }
+          ]
+        },
+        "usages": [
+          {
+            "value": "Piimajäätis."
+          },
+          {
+            "value": "Maasikajäätis."
+          },
+          {
+            "value": "Küpsetatud banaanid jäätise ja šokolaadiga."
+          },
+          {
+            "value": "Sõime kohvi kõrvale jäätist."
+          }
+        ],
+        "governments": [],
+        "synonymLangGroups": [
+          {
+            "lang": "deu",
+            "synonyms": [
+              {
+                "wordLang": "deu",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "Eis"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "lang": "eng",
+            "synonyms": [
+              {
+                "wordLang": "eng",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "ice cream"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "lang": "est",
+            "synonyms": [
+              {
+                "wordLang": "est",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "jäts"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "lang": "fra",
+            "synonyms": [
+              {
+                "wordLang": "fra",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "glace"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "lang": "rus",
+            "synonyms": [
+              {
+                "wordLang": "rus",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "мороженое"
+                  }
+                ]
+              },
+              {
+                "wordLang": "rus",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "морожка"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "lang": "ukr",
+            "synonyms": [
+              {
+                "wordLang": "ukr",
+                "weight": 1.0,
+                "words": [
+                  {
+                    "wordValue": "морозиво"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "wordRelationDetails": {
+      "level1WordRelationGroups": [],
+      "level2WordRelationGroups": [
+        {
+          "groupTypeLabel": "põhisõna (liitsõna järelosa)",
+          "members": null
+        },
+        {
+          "groupTypeLabel": "laiend (liitsõna esiosa)",
+          "members": null
+        },
+        {
+          "groupTypeLabel": "Liitsõnad järelosaga (põhisõna)",
+          "members": [
+            {
+              "wordValue": "ahjujäätis"
+            },
+            {
+              "wordValue": "brikettjäätis"
+            },
+            {
+              "wordValue": "eskimojäätis"
+            },
+            {
+              "wordValue": "jõhvikajäätis"
+            },
+            {
+              "wordValue": "kaalujäätis"
+            },
+            {
+              "wordValue": "kohvijäätis"
+            },
+            {
+              "wordValue": "koorejäätis"
+            },
+            {
+              "wordValue": "käsitööjäätis"
+            },
+            {
+              "wordValue": "mahlajäätis"
+            },
+            {
+              "wordValue": "piimajäätis"
+            },
+            {
+              "wordValue": "pooljäätis"
+            },
+            {
+              "wordValue": "pulgajäätis"
+            },
+            {
+              "wordValue": "puuviljajäätis"
+            },
+            {
+              "wordValue": "pähklijäätis"
+            },
+            {
+              "wordValue": "sidrunijäätis"
+            },
+            {
+              "wordValue": "topsijäätis"
+            },
+            {
+              "wordValue": "vahvlijäätis"
+            },
+            {
+              "wordValue": "vaniljejäätis"
+            },
+            {
+              "wordValue": "vanillijäätis"
+            },
+            {
+              "wordValue": "šokolaadijäätis"
+            }
+          ]
+        },
+        {
+          "groupTypeLabel": "Liitsõnad esiosaga (laiend)",
+          "members": [
+            {
+              "wordValue": "jäätisebaar"
+            },
+            {
+              "wordValue": "jäätisekiosk"
+            },
+            {
+              "wordValue": "jäätisekohv"
+            },
+            {
+              "wordValue": "jäätisekohvik"
+            },
+            {
+              "wordValue": "jäätisekokteil"
+            },
+            {
+              "wordValue": "jäätiselusikas"
+            },
+            {
+              "wordValue": "jäätisemasin"
+            },
+            {
+              "wordValue": "jäätisemüüja"
+            },
+            {
+              "wordValue": "jäätisenõu"
+            },
+            {
+              "wordValue": "jäätisepall"
+            },
+            {
+              "wordValue": "jäätiseportsjon"
+            },
+            {
+              "wordValue": "jäätisepulk"
+            },
+            {
+              "wordValue": "jäätisetopsik"
+            },
+            {
+              "wordValue": "jäätisetort"
+            }
+          ]
+        }
+      ],
+      "level3WordRelationGroups": [
+        {
+          "groupTypeLabel": "Ühendid",
+          "members": null
+        },
+        {
+          "groupTypeLabel": "Veel sarnaseid sõnu",
+          "members": [
+            {
+              "wordValue": "vahvlijäätis"
+            },
+            {
+              "wordValue": "topsijäätis"
+            },
+            {
+              "wordValue": "sidrunijäätis"
+            },
+            {
+              "wordValue": "pähklijäätis"
+            },
+            {
+              "wordValue": "puuviljajäätis"
+            },
+            {
+              "wordValue": "pooljäätis"
+            },
+            {
+              "wordValue": "piimajäätis"
+            },
+            {
+              "wordValue": "mahlajäätis"
+            },
+            {
+              "wordValue": "kohvijäätis"
+            },
+            {
+              "wordValue": "kaalujäätis"
+            },
+            {
+              "wordValue": "jõhvikajäätis"
+            },
+            {
+              "wordValue": "eskimojäätis"
+            },
+            {
+              "wordValue": "brikettjäätis"
+            },
+            {
+              "wordValue": "jäts"
+            },
+            {
+              "wordValue": "koorejäätis"
+            },
+            {
+              "wordValue": "vanillijäätis"
+            },
+            {
+              "wordValue": "ahjujäätis"
+            },
+            {
+              "wordValue": "jäätisetort"
+            },
+            {
+              "wordValue": "jäätisepall"
+            },
+            {
+              "wordValue": "pulgajäätis"
+            },
+            {
+              "wordValue": "jäätisekokteil"
+            },
+            {
+              "wordValue": "käsitööjäätis"
+            },
+            {
+              "wordValue": "vaniljejäätis"
+            },
+            {
+              "wordValue": "jäätisekohvik"
+            },
+            {
+              "wordValue": "šokolaadijäätis"
+            },
+            {
+              "wordValue": "jäätisekiosk"
+            },
+            {
+              "wordValue": "jäätisepulk"
+            }
+          ]
+        },
+        {
+          "groupTypeLabel": "Võimalikud vasted",
+          "members": [
+            {
+              "wordValue": "мороженое"
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,319 @@
+[
+  {
+    "wordId": 182696,
+    "wordClasses": [
+      "noomen"
+    ],
+    "wordForms": [
+      {
+        "inflectionType": "2e",
+        "code": "SgN",
+        "morphValue": "ainsuse nimetav",
+        "value": "km"
+      },
+      {
+        "inflectionType": "2e",
+        "code": "SgG",
+        "morphValue": "ainsuse omastav",
+        "value": "km"
+      },
+      {
+        "inflectionType": "2e",
+        "code": "SgP",
+        "morphValue": "ainsuse osastav",
+        "value": "km-t"
+      },
+      {
+        "inflectionType": "2e",
+        "code": "SgAdt",
+        "morphValue": "ainsuse suunduv e lühike sisseütlev",
+        "value": "km"
+      },
+      {
+        "inflectionType": "2e",
+        "code": "SgIll",
+        "morphValue": "ainsuse sisseütlev",
+        "value": "km-sse"
+      },
+      {
+        "inflectionType": "2e",
+        "code": "SgIn",
+        "morphValue": "ainsuse seesütlev",
+        "value": "km-s"
+      },
+      {
+        "inflectionType": "2e",
+        "code": "SgEl",
+        "morphValue": "ainsuse seestütlev",
+        "value": "km-st"
+      },
+      {
+        "inflectionType": "2e",
+        "code": "SgAll",
+        "morphValue": "ainsuse alaleütlev",
+        "value": "km-le"
+      },
+      {
+        "inflectionType": "2e",
+        "code": "SgAd",
+        "morphValue": "ainsuse alalütlev",
+        "value": "km-l"
+      },
+      {
+        "inflectionType": "2e",
+        "code": "SgAbl",
+        "morphValue": "ainsuse alaltütlev",
+        "value": "km-lt"
+      },
+      {
+        "inflectionType": "2e",
+        "code": "SgTr",
+        "morphValue": "ainsuse saav",
+        "value": "km-ks"
+      },
+      {
+        "inflectionType": "2e",
+        "code": "SgTer",
+        "morphValue": "ainsuse rajav",
+        "value": "km-ni"
+      },
+      {
+        "inflectionType": "2e",
+        "code": "SgEs",
+        "morphValue": "ainsuse olev",
+        "value": "km-na"
+      },
+      {
+        "inflectionType": "2e",
+        "code": "SgAb",
+        "morphValue": "ainsuse ilmaütlev",
+        "value": "km-ta"
+      },
+      {
+        "inflectionType": "2e",
+        "code": "SgKom",
+        "morphValue": "ainsuse kaasaütlev",
+        "value": "km-ga"
+      },
+      {
+        "inflectionType": "2e",
+        "code": "PlN",
+        "morphValue": "mitmuse nimetav",
+        "value": "km-d"
+      },
+      {
+        "inflectionType": "2e",
+        "code": "PlG",
+        "morphValue": "mitmuse omastav",
+        "value": "km-te"
+      },
+      {
+        "inflectionType": "2e",
+        "code": "PlP",
+        "morphValue": "mitmuse osastav",
+        "value": "km-id"
+      },
+      {
+        "inflectionType": "2e",
+        "code": "PlIll",
+        "morphValue": "mitmuse sisseütlev",
+        "value": "km-tesse,km-isse"
+      },
+      {
+        "inflectionType": "2e",
+        "code": "PlIn",
+        "morphValue": "mitmuse seesütlev",
+        "value": "km-tes,km-is"
+      },
+      {
+        "inflectionType": "2e",
+        "code": "PlEl",
+        "morphValue": "mitmuse seestütlev",
+        "value": "km-test,km-ist"
+      },
+      {
+        "inflectionType": "2e",
+        "code": "PlAll",
+        "morphValue": "mitmuse alaleütlev",
+        "value": "km-tele,km-ile"
+      },
+      {
+        "inflectionType": "2e",
+        "code": "PlAd",
+        "morphValue": "mitmuse alalütlev",
+        "value": "km-tel,km-il"
+      },
+      {
+        "inflectionType": "2e",
+        "code": "PlAbl",
+        "morphValue": "mitmuse alaltütlev",
+        "value": "km-telt,km-ilt"
+      },
+      {
+        "inflectionType": "2e",
+        "code": "PlTr",
+        "morphValue": "mitmuse saav",
+        "value": "km-teks,km-iks"
+      },
+      {
+        "inflectionType": "2e",
+        "code": "PlTer",
+        "morphValue": "mitmuse rajav",
+        "value": "km-teni"
+      },
+      {
+        "inflectionType": "2e",
+        "code": "PlEs",
+        "morphValue": "mitmuse olev",
+        "value": "km-tena"
+      },
+      {
+        "inflectionType": "2e",
+        "code": "PlAb",
+        "morphValue": "mitmuse ilmaütlev",
+        "value": "km-teta"
+      },
+      {
+        "inflectionType": "2e",
+        "code": "PlKom",
+        "morphValue": "mitmuse kaasaütlev",
+        "value": "km-tega"
+      }
+    ],
+    "meanings": [
+      {
+        "lexemeId": 1208465,
+        "meaningId": 41316,
+        "definition": "tee pikkuse ühik, 1000 meetrit,pikkuse mõõtühik. Ühes kilomeetris on 1000 meetrit,pikkusühik",
+        "partOfSpeech": [],
+        "rection": "",
+        "examples": [
+          "16 km pikkune sild.",
+          "Nizzas on üle 7,5 km randu.",
+          "Mereni on siit 3 km."
+        ],
+        "synonyms": [
+          "kilomeeter",
+          "kilt",
+          "kilts"
+        ],
+        "translations": {
+          "eng": [
+            {
+              "words": "kilometre",
+              "weight": 1
+            },
+            {
+              "words": "kilometer",
+              "weight": 1
+            }
+          ],
+          "fra": [
+            {
+              "words": "kilomètre",
+              "weight": 1
+            }
+          ],
+          "rus": [
+            {
+              "words": "километр",
+              "weight": 1
+            },
+            {
+              "words": "км",
+              "weight": 1
+            }
+          ],
+          "ukr": [
+            {
+              "words": "кілометр",
+              "weight": 1
+            }
+          ]
+        }
+      }
+    ],
+    "similarWords": [
+      "m",
+      "m",
+      "m",
+      "cm",
+      "h",
+      "h",
+      "h ",
+      "m "
+    ]
+  },
+  {
+    "wordId": 1345687,
+    "wordClasses": [
+      "muutumatu"
+    ],
+    "wordForms": [
+      {
+        "inflectionType": null,
+        "code": "ID",
+        "morphValue": "muutumatu sõna (indekl)",
+        "value": "km"
+      }
+    ],
+    "meanings": [
+      {
+        "lexemeId": 2441953,
+        "meaningId": 631680,
+        "definition": "riiklik maks, mida võetakse kauba ja teenuste käibelt ning mis sisaldub nende müügihinnas,teatud protsent ostetud kauba hinnast, mis läheb maksuna riigile",
+        "partOfSpeech": [],
+        "rection": "",
+        "examples": [
+          "Hind 195 € + km."
+        ],
+        "synonyms": [
+          "käibemaks"
+        ],
+        "translations": {
+          "eng": [
+            {
+              "words": "value-added tax",
+              "weight": 1
+            },
+            {
+              "words": "value added tax",
+              "weight": 1
+            },
+            {
+              "words": "VAT",
+              "weight": 1
+            }
+          ],
+          "fra": [
+            {
+              "words": "taxe sur la valeur ajoutée",
+              "weight": 1
+            },
+            {
+              "words": "TVA",
+              "weight": 1
+            }
+          ],
+          "rus": [
+            {
+              "words": "налог с оборота",
+              "weight": 1
+            },
+            {
+              "words": "НСО",
+              "weight": 1
+            }
+          ],
+          "ukr": [
+            {
+              "words": "податок на додану вартість",
+              "weight": 1
+            }
+          ]
+        }
+      }
+    ],
+    "similarWords": []
+  }
+]
