@@ -1,6 +1,7 @@
 use std::net::SocketAddr;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::str::FromStr;
+use std::{fs, io};
 
 use axum_client_ip::ClientIpSource;
 use secrecy::SecretString;
@@ -13,6 +14,7 @@ pub struct Config {
     pub internal_addr: SocketAddr,
     pub ekilex_api_key: SecretString,
     pub cache_file: PathBuf,
+    cache_file_is_default: bool,
     pub cache_max_mb: u32,
     pub audio_base_url: String,
     pub client_ip_source: ClientIpSource,
@@ -34,14 +36,24 @@ impl Config {
         Self::from_vars(|name| std::env::var(name).ok())
     }
 
+    /// The folder of `CACHE_FILE` has to exist, because a mistyped one would start with an empty cache.
+    pub fn create_default_cache_folder(&self) -> io::Result<()> {
+        match self.cache_file.parent() {
+            Some(folder) if self.cache_file_is_default => fs::create_dir_all(folder),
+            _ => Ok(()),
+        }
+    }
+
     fn from_vars(var: impl Fn(&str) -> Option<String>) -> Result<Self, Error> {
         let var = |name: &str| var(name).filter(|value| !value.is_empty());
         let text = |name, default: &str| var(name).unwrap_or_else(|| default.to_owned());
+        let chosen_cache_file = var("CACHE_FILE").map(PathBuf::from);
         Ok(Self {
             public_addr: parsed("PUBLIC_ADDR", "127.0.0.1:8083", var)?,
             internal_addr: parsed("INTERNAL_ADDR", "127.0.0.1:9083", var)?,
             ekilex_api_key: var("EKILEX_API_KEY").ok_or(Error::Missing("EKILEX_API_KEY"))?.into(),
-            cache_file: cache_file(var)?,
+            cache_file_is_default: chosen_cache_file.is_none(),
+            cache_file: chosen_cache_file.map_or_else(|| default_cache_file(var), Ok)?,
             cache_max_mb: parsed("CACHE_MAX_MB", "2000", var)?,
             audio_base_url: text("AUDIO_BASE_URL", "https://sonaveeb.ee/files/audio/"),
             client_ip_source: parsed("CLIENT_IP_SOURCE", "ConnectInfo", var)?,
@@ -52,9 +64,9 @@ impl Config {
     }
 }
 
-fn cache_file(var: impl Fn(&str) -> Option<String>) -> Result<PathBuf, Error> {
-    let in_home_folder = || Some(PathBuf::from(var("HOME")?).join(DEFAULT_CACHE_FILE));
-    var("CACHE_FILE").map(PathBuf::from).or_else(in_home_folder).ok_or(Error::Missing("CACHE_FILE"))
+fn default_cache_file(var: impl Fn(&str) -> Option<String>) -> Result<PathBuf, Error> {
+    let home = var("HOME").ok_or(Error::Missing("CACHE_FILE"))?;
+    Ok(Path::new(&home).join(DEFAULT_CACHE_FILE))
 }
 
 fn list(text: &str) -> Vec<String> {
@@ -171,6 +183,21 @@ mod tests {
         let error = config(&[("EKILEX_API_KEY", "secret"), ("HOME", "")]).unwrap_err().to_string();
 
         assert_eq!(error, "CACHE_FILE is not set");
+    }
+
+    #[test]
+    fn only_the_default_cache_folder_is_created() {
+        let folder = tempfile::tempdir().unwrap();
+        let home = folder.path().to_str().unwrap();
+        let chosen_file = folder.path().join("mistyped/cache.sqlite");
+        let vars = [("EKILEX_API_KEY", "secret"), ("HOME", home)];
+
+        config(&vars).unwrap().create_default_cache_folder().unwrap();
+        let chosen = [&vars[..], &[("CACHE_FILE", chosen_file.to_str().unwrap())]].concat();
+        config(&chosen).unwrap().create_default_cache_folder().unwrap();
+
+        assert!(folder.path().join(".local/share/sonad-api-rs").is_dir());
+        assert!(!folder.path().join("mistyped").exists());
     }
 
     fn config(vars: &[(&str, &str)]) -> Result<Config, Error> {

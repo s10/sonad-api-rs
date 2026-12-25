@@ -57,6 +57,9 @@ async fn run() -> Result<(), Box<dyn Error>> {
     let metrics = Arc::new(Metrics::default());
     let ekilex_download = HttpDownload::new(api_key_header(&config.ekilex_api_key)?, ATTEMPT_TIMEOUT)?;
     let ekilex = Client::new(EKILEX_URL.parse()?, ekilex_download);
+    config
+        .create_default_cache_folder()
+        .map_err(|error| format!("could not create the folder of {}: {error}", config.cache_file.display()))?;
     let store = SqliteStore::open(&config.cache_file, config.cache_max_mb)
         .map_err(|error| format!("could not open {}: {error}", config.cache_file.display()))?;
     let dictionary =
