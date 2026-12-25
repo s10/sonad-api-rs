@@ -1,7 +1,11 @@
 use std::fs;
+use std::future::pending;
+use std::sync::Arc;
 use std::time::Duration;
 
+use axum_client_ip::ClientIpSource;
 use reqwest::header::HeaderMap;
+use reqwest::{Method, Response};
 use serde_json::{Value, json};
 use sonad_api::dictionary::Dictionary;
 use sonad_api::download::HttpDownload;
@@ -9,9 +13,14 @@ use sonad_api::ekilex::Client;
 use sonad_api::etymology::Etymology;
 use sonad_api::responses::Responses;
 use sonad_api::store::SqliteStore;
+use sonad_api::{api, http, mcp};
 use tempfile::TempDir;
+use tokio::net::TcpListener;
 use wiremock::matchers::{path, path_regex};
 use wiremock::{Mock, MockServer, ResponseTemplate};
+
+pub const UNLIMITED_ORIGIN: &str = "https://unlimited.example";
+pub const MCP_ORIGIN: &str = "https://mcp.example";
 
 pub struct Setup {
     pub ekilex: MockServer,
@@ -67,4 +76,42 @@ pub fn recorded_details(name: &str) -> Vec<Value> {
 
 pub fn recorded(name: &str, file: &str) -> String {
     fs::read_to_string(format!("tests/recorded/{name}/{file}")).unwrap()
+}
+
+pub async fn json_body(response: Response) -> Value {
+    serde_json::from_slice(&response.bytes().await.unwrap()).unwrap()
+}
+
+pub struct Api {
+    base_url: String,
+    client: reqwest::Client,
+}
+
+impl Api {
+    pub async fn start(setup: &Setup, client_ip_source: ClientIpSource) -> Self {
+        Self::start_with_mcp_origins(setup, client_ip_source, &[MCP_ORIGIN.into()]).await
+    }
+
+    pub async fn start_with_mcp_origins(
+        setup: &Setup,
+        client_ip_source: ClientIpSource,
+        mcp_origins: &[String],
+    ) -> Self {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let base_url = format!("http://{}", listener.local_addr().unwrap());
+        let dictionary = Arc::new(setup.dictionary());
+        let etymology = Arc::new(setup.etymology());
+        let mcp = mcp::service(dictionary.clone(), etymology.clone(), &["127.0.0.1".into()], mcp_origins);
+        let router = api::router(dictionary, etymology, mcp, client_ip_source, vec![UNLIMITED_ORIGIN.to_owned()]);
+        tokio::spawn(http::serve(listener, router, pending(), Duration::ZERO));
+        Self { base_url, client: reqwest::Client::new() }
+    }
+
+    pub fn request(&self, method: Method, path: &str) -> reqwest::RequestBuilder {
+        self.client.request(method, format!("{}{path}", self.base_url))
+    }
+
+    pub async fn get(&self, path: &str) -> Response {
+        self.request(Method::GET, path).send().await.unwrap()
+    }
 }

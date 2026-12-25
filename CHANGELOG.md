@@ -9,6 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `/v2/{word}` with word forms, meanings, translations of meanings and links to recordings
 - English words with `/v2/{word}?lg=en`, and translations in both directions
 - Text tables with `/v2/ascii/{word}` and word origins with `/v2/etymology/{word}`
+- MCP server at `/mcp` with tools, prompts and resources for language models
 - Permanent cache of Ekilex responses in a SQLite file
 - Limit of 60 requests per minute and IP address
 - Internal server with `/healthz`

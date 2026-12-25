@@ -14,7 +14,9 @@ backon = "1.7.1"
 futures-util = { version = "0.3.31", default-features = false, features = ["std"] }
 indexmap = { version = "2.15.0", features = ["serde"] }
 moka = { version = "0.12.16", features = ["future"] }
+percent-encoding = "2.3.2"
 reqwest = { version = "0.13.5", default-features = false, features = ["rustls"] }
+rmcp = { version = "3.17.0", default-features = false, features = ["macros", "server", "transport-streamable-http-server"] }
 rusqlite = { version = "0.44.0", default-features = false, features = ["bundled"] }
 scraper = { version = "0.29.0", default-features = false }
 secrecy = "0.10.3"
