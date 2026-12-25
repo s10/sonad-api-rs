@@ -2,21 +2,27 @@
 
 An Estonian dictionary API and MCP server on top of [Ekilex](https://ekilex.ee), the dictionary system of the Institute of the Estonian Language (EKI). It is a Rust rewrite of the v2 API of [NoorKaru/sonad-api](https://github.com/NoorKaru/sonad-api).
 
-The rewrite is in progress. The server answers `/healthz`; the dictionary routes and the MCP server are not there yet.
+The rewrite is in progress. The server answers `/v2/{word}` for Estonian words; English words, the other routes and the MCP server are not there yet.
 
 ## Run
 
+The server needs an Ekilex API key.
+
 ```sh
-cargo run
-curl http://127.0.0.1:9083/healthz
+EKILEX_API_KEY=<key> cargo run
+curl http://127.0.0.1:8083/v2/maja
 ```
 
 Or in a container:
 
 ```sh
 docker build -t sonad-api .
-docker run --rm -p 127.0.0.1:9083:9083 sonad-api
+docker run --rm -e EKILEX_API_KEY=<key> -p 127.0.0.1:8083:8083 -v sonad-api-cache:/data sonad-api
 ```
+
+The responses of Ekilex are kept in a SQLite file, in the container under `/data`. The server uses a response for 7 days and then asks Ekilex again. If Ekilex is down, it uses the old response.
+
+On the internet, run the server behind a proxy, and set `CLIENT_IP_SOURCE` to the header in which the proxy sends the client address. Without that setting, all users of the proxy share one limit of 60 requests per minute.
 
 Settings come from environment variables. `.env.example` lists them; the server does not read `.env` files itself.
 

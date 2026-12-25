@@ -86,10 +86,10 @@ impl From<&ekilex::Error> for LookupError {
     }
 }
 
-/// Ekilex reads `*` and `?` as wildcards. The other refused words change the path of the URL.
+/// Ekilex reads `*`, `?` and `_` as wildcards. The other refused characters and words change the path of the URL.
 fn is_searchable(word: &str) -> bool {
-    let changes_the_path = matches!(word, "" | "." | "..") || word.contains(char::is_control);
-    !changes_the_path && !word.contains(['*', '?'])
+    let is_path_step = matches!(word, "" | "." | "..");
+    !is_path_step && !word.contains(['*', '?', '_', '/', '%', ';']) && !word.contains(char::is_control)
 }
 
 fn json_size(value: &impl Serialize) -> u32 {

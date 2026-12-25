@@ -60,7 +60,7 @@ jobs:
         run: docker build --tag sonad-api .
       - name: Start it and ask for /healthz
         run: |
-          docker run --detach --name sonad-api --publish 9083:9083 sonad-api
+          docker run --detach --name sonad-api --env EKILEX_API_KEY=unused --publish 9083:9083 sonad-api
           curl --fail --silent --show-error --retry 5 --retry-delay 1 --retry-all-errors http://localhost:9083/healthz
       - name: Show the server log
         if: failure()
