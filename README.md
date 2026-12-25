@@ -14,10 +14,26 @@ The rewrite is in progress, and there is no release yet.
 
 ## Run
 
-The server needs an Ekilex API key.
+The server needs an Ekilex API key. On a Mac with Apple silicon:
 
 ```sh
-EKILEX_API_KEY=<key> cargo run
+curl -L https://github.com/s10/sonad-api-rs/releases/latest/download/sonad-api-aarch64-apple-darwin.tar.gz | tar -xz
+EKILEX_API_KEY=<key> sonad-api-aarch64-apple-darwin/sonad-api
+```
+
+The program is not notarised by Apple. If you download it with a browser, macOS refuses to start it until you run `xattr -d com.apple.quarantine sonad-api-aarch64-apple-darwin/sonad-api`.
+
+In a container, on Linux with an x86-64 processor:
+
+```sh
+docker run --rm -e EKILEX_API_KEY=<key> -p 127.0.0.1:8083:8083 -v sonad-api-cache:/data ghcr.io/s10/sonad-api-rs
+```
+
+Or run it from the source code with `EKILEX_API_KEY=<key> cargo run --release`, or build your own image with `docker build -t sonad-api .`.
+
+Then ask for a word:
+
+```sh
 curl http://127.0.0.1:8083/v2/maja
 curl 'http://127.0.0.1:8083/v2/house?lg=en'
 curl http://127.0.0.1:8083/v2/ascii/maja
@@ -28,13 +44,6 @@ To use the dictionary in Claude Code:
 
 ```sh
 claude mcp add --transport http estonian http://127.0.0.1:8083/mcp
-```
-
-Or run the server in a container:
-
-```sh
-docker build -t sonad-api .
-docker run --rm -e EKILEX_API_KEY=<key> -p 127.0.0.1:8083:8083 -v sonad-api-cache:/data sonad-api
 ```
 
 The responses of Ekilex are kept in a SQLite file, in the container under `/data`. The server uses a response for 7 days and then asks Ekilex again. If Ekilex is down, it uses the old response.
@@ -62,4 +71,4 @@ All dictionary data comes from the [Institute of the Estonian Language](https://
 
 ## Licence
 
-The code is under the [MIT licence](LICENSE).
+The code is under the [MIT licence](LICENSE). Each release contains the licences of the libraries in `THIRD_PARTY_LICENSES.html`, with links to their source code, and those of the Rust standard library in `THIRD_PARTY_LICENSES_RUST_STD.html`.

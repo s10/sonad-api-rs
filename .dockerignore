@@ -3,3 +3,5 @@
 !Cargo.lock
 !src
 !data
+!LICENSE
+!THIRD_PARTY_LICENSES*.html

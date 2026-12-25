@@ -13,3 +13,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Permanent cache of Ekilex responses in a SQLite file
 - Limit of 60 requests per minute and IP address
 - Internal server with `/healthz`
+- Binary for macOS on Apple silicon and container image for Linux on x86-64

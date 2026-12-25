@@ -1,3 +1,4 @@
 /target
 .env
 /cache.sqlite*
+/THIRD_PARTY_LICENSES*.html
