@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 use indexmap::{IndexMap, IndexSet};
 
 use crate::ekilex::wire;
@@ -7,7 +9,10 @@ const EKI_DATASET: &str = "eki";
 const ESTONIAN: &str = "est";
 const SIMILAR_WORDS_LABEL: &str = "veel sarnaseid sõnu";
 
-pub fn entry(details: wire::WordDetails) -> Option<Entry> {
+/// Links to recordings, by the ID of the word form.
+pub type AudioUrls = HashMap<u64, String>;
+
+pub fn entry(details: wire::WordDetails, audio_urls: &AudioUrls) -> Option<Entry> {
     let paradigms = details.word.paradigms?;
     let word_classes: IndexSet<_> = paradigms.iter().map(|paradigm| paradigm.word_class.clone()).collect();
     let eki_lexemes = details.lexemes.into_iter().filter(|lexeme| lexeme.dataset_code == EKI_DATASET);
@@ -15,22 +20,27 @@ pub fn entry(details: wire::WordDetails) -> Option<Entry> {
     Some(Entry {
         word_id: details.word.word_id,
         word_classes: word_classes.into_iter().collect(),
-        word_forms: paradigms.into_iter().flat_map(word_forms).collect(),
+        word_forms: paradigms.into_iter().flat_map(|paradigm| word_forms(paradigm, audio_urls)).collect(),
         meanings: eki_lexemes.map(meaning).collect(),
         similar_words: similar_words(details.word_relation_details),
     })
 }
 
-fn word_forms(paradigm: wire::Paradigm) -> Vec<WordForm> {
+fn word_forms(paradigm: wire::Paradigm, audio_urls: &AudioUrls) -> Vec<WordForm> {
     let mut word_forms: Vec<WordForm> = Vec::new();
     for form in paradigm.forms {
+        let audio_url = audio_urls.get(&form.id).cloned();
         match word_forms.iter_mut().find(|earlier| earlier.code == form.morph_code) {
-            Some(earlier) => earlier.value = format!("{},{}", earlier.value, form.value),
+            Some(earlier) => {
+                earlier.value = format!("{},{}", earlier.value, form.value);
+                earlier.audio_url = earlier.audio_url.take().or(audio_url);
+            }
             None => word_forms.push(WordForm {
                 inflection_type: paradigm.inflection_type.clone(),
                 code: form.morph_code,
                 morph_value: form.morph_value,
                 value: form.value,
+                audio_url,
             }),
         }
     }

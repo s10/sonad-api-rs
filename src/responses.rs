@@ -2,12 +2,15 @@ use std::time::Duration;
 
 use serde::de::DeserializeOwned;
 use tokio::sync::Semaphore;
+use tokio::time::timeout;
 
 use crate::ekilex::wire::{ParadigmDetails, Search, WordDetails};
 use crate::ekilex::{Client, Error, Request};
 use crate::store::Store;
 
 const MAX_CALLS_AT_ONCE: usize = 8;
+const CALL_LIMIT: Duration = Duration::from_secs(7);
+const OPTIONAL_CALL_LIMIT: Duration = Duration::from_secs(2);
 
 /// Answers from the store while they are fresh, and from Ekilex otherwise.
 pub struct Responses {
@@ -33,7 +36,7 @@ impl Responses {
     }
 
     pub async fn paradigms(&self, word_id: u64) -> Result<Vec<ParadigmDetails>, Error> {
-        let paradigms = self.get(&Request::Paradigms(word_id), |_| true).await?;
+        let paradigms = self.get(&Request::Paradigms(word_id), |paradigms: &Vec<_>| !paradigms.is_empty()).await?;
         Ok(paradigms.unwrap_or_default())
     }
 
@@ -47,7 +50,9 @@ impl Responses {
             Some((response, age)) if age < self.fresh_for => return Ok(Some(response)),
             stored => stored,
         };
-        match (self.fetch(request, worth_storing).await, old) {
+        let is_optional = old.is_some() || matches!(request, Request::Paradigms(_));
+        let limit = if is_optional { OPTIONAL_CALL_LIMIT } else { CALL_LIMIT };
+        match (self.fetch(request, limit, worth_storing).await, old) {
             (Err(error), Some((response, _))) => {
                 tracing::warn!(path, %error, "Ekilex failed, using an old response");
                 Ok(Some(response))
@@ -76,13 +81,12 @@ impl Responses {
     async fn fetch<T: DeserializeOwned>(
         &self,
         request: &Request,
+        limit: Duration,
         worth_storing: impl Fn(&T) -> bool,
     ) -> Result<Option<T>, Error> {
-        let permit = self.calls.acquire().await;
-        let body = self.client.fetch(request).await?;
-        drop(permit);
-
-        if body.is_empty() {
+        let body = self.call(request, limit).await?;
+        let word_does_not_exist = body.is_empty() && matches!(request, Request::WordDetails(_));
+        if word_does_not_exist {
             return Ok(None);
         }
         let response = serde_json::from_slice(&body)?;
@@ -92,5 +96,13 @@ impl Responses {
             tracing::warn!(path = request.path(), %error, "could not store a response");
         }
         Ok(Some(response))
+    }
+
+    async fn call(&self, request: &Request, limit: Duration) -> Result<Vec<u8>, Error> {
+        let answer = async {
+            let _permit = self.calls.acquire().await;
+            timeout(limit, self.client.fetch(request)).await
+        };
+        timeout(CALL_LIMIT, answer).await.flatten().unwrap_or(Err(Error::Timeout))
     }
 }

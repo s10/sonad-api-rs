@@ -30,7 +30,7 @@ pub enum Error {
     Status(StatusCode),
     #[error("Ekilex did not answer in time")]
     Timeout,
-    #[error("the request to Ekilex failed: {0}")]
+    #[error("the request to Ekilex failed: {}", root_cause(.0))]
     Request(#[source] reqwest::Error),
     #[error("Ekilex sent an answer in an unknown format: {0}")]
     Format(#[from] serde_json::Error),
@@ -96,4 +96,12 @@ impl From<reqwest::Error> for Error {
     fn from(error: reqwest::Error) -> Self {
         if error.is_timeout() { Self::Timeout } else { Self::Request(error) }
     }
+}
+
+fn root_cause(error: &reqwest::Error) -> String {
+    let mut cause: &dyn std::error::Error = error;
+    while let Some(source) = cause.source() {
+        cause = source;
+    }
+    cause.to_string()
 }

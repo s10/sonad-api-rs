@@ -37,6 +37,7 @@ pub struct Paradigm {
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Form {
+    pub id: u64,
     pub value: String,
     pub morph_code: String,
     pub morph_value: String,
