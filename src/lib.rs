@@ -7,3 +7,4 @@ pub mod map;
 pub mod model;
 pub mod responses;
 pub mod store;
+pub mod translate;

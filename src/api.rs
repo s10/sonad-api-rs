@@ -1,10 +1,11 @@
+use std::collections::HashMap;
 use std::net::{IpAddr, Ipv6Addr};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::time::Duration;
 
 use axum::extract::rejection::PathRejection;
-use axum::extract::{Path, Request, State};
+use axum::extract::{Path, Query, Request, State};
 use axum::http::StatusCode;
 use axum::http::header::ORIGIN;
 use axum::middleware::{self, Next};
@@ -17,7 +18,8 @@ use serde_json::json;
 use tower_http::cors::CorsLayer;
 
 use crate::dictionary::{Dictionary, LookupError};
-use crate::model::WordAnswer;
+use crate::model::{WordAnswer, WordTranslations};
+use crate::translate::{self, Language};
 
 const REQUESTS_PER_MINUTE: u32 = 60;
 const MAX_COUNTED_ADDRESSES: u64 = 100_000;
@@ -49,10 +51,33 @@ pub fn router(dictionary: Arc<Dictionary>, client_ip_source: ClientIpSource, unl
 async fn word(
     State(dictionary): State<Arc<Dictionary>>,
     word: Result<Path<String>, PathRejection>,
+    Query(parameters): Query<HashMap<String, String>>,
 ) -> Result<Response, Error> {
     let Path(word) = word.map_err(|_| LookupError::InvalidWord)?;
-    let entries = dictionary.lookup(&word).await?;
-    Ok(Json(WordAnswer::new(&word, &entries)).into_response())
+    let language = match parameters.get("lg").map(String::as_str) {
+        Some("en") => Language::English,
+        _ => Language::Estonian,
+    };
+    let translations = translate::translations(&word, language);
+    let estonian_word = match language {
+        Language::Estonian => Some(word.clone()),
+        Language::English if translations.is_empty() => {
+            return Err(Error::new(StatusCode::BAD_REQUEST, format!("No Translation found for {word}")));
+        }
+        Language::English => translate::estonian_word(&translations),
+    };
+    let entries = match &estonian_word {
+        Some(estonian_word) => dictionary.lookup(estonian_word).await?,
+        None => Arc::default(),
+    };
+
+    let answer = WordAnswer {
+        requested_word: &word,
+        estonian_word: estonian_word.as_deref().unwrap_or_default(),
+        search_result: &entries,
+        translations: [WordTranslations::new(&word, language, translations)],
+    };
+    Ok(Json(answer).into_response())
 }
 
 async fn limit_requests(

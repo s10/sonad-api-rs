@@ -1,27 +1,32 @@
 use indexmap::IndexMap;
 use serde::{Serialize, Serializer};
 
+use crate::translate::Language;
+
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct WordAnswer<'a> {
-    requested_word: &'a str,
-    estonian_word: &'a str,
-    search_result: &'a [Entry],
-    translations: [WordTranslations<'a>; 1],
+    pub requested_word: &'a str,
+    pub estonian_word: &'a str,
+    pub search_result: &'a [Entry],
+    pub translations: [WordTranslations<'a>; 1],
 }
 
 #[derive(Debug, Serialize)]
-struct WordTranslations<'a> {
-    from: &'a str,
-    to: &'a str,
+pub struct WordTranslations<'a> {
+    from: &'static str,
+    to: &'static str,
     input: &'a str,
-    translations: Vec<String>,
+    translations: Vec<&'static str>,
 }
 
-impl<'a> WordAnswer<'a> {
-    pub fn new(word: &'a str, entries: &'a [Entry]) -> Self {
-        let translations = WordTranslations { from: "et", to: "en", input: word, translations: Vec::new() };
-        Self { requested_word: word, estonian_word: word, search_result: entries, translations: [translations] }
+impl<'a> WordTranslations<'a> {
+    pub fn new(word: &'a str, language: Language, translations: Vec<&'static str>) -> Self {
+        let (from, to) = match language {
+            Language::Estonian => ("et", "en"),
+            Language::English => ("en", "et"),
+        };
+        Self { from, to, input: word, translations }
     }
 }
 

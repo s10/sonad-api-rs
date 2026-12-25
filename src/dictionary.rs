@@ -87,7 +87,7 @@ impl From<&ekilex::Error> for LookupError {
 }
 
 /// Ekilex reads `*`, `?` and `_` as wildcards. The other refused characters and words change the path of the URL.
-fn is_searchable(word: &str) -> bool {
+pub fn is_searchable(word: &str) -> bool {
     let is_path_step = matches!(word, "" | "." | "..");
     !is_path_step && !word.contains(['*', '?', '_', '/', '%', ';']) && !word.contains(char::is_control)
 }

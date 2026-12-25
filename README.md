@@ -2,7 +2,7 @@
 
 An Estonian dictionary API and MCP server on top of [Ekilex](https://ekilex.ee), the dictionary system of the Institute of the Estonian Language (EKI). It is a Rust rewrite of the v2 API of [NoorKaru/sonad-api](https://github.com/NoorKaru/sonad-api).
 
-The rewrite is in progress. The server answers `/v2/{word}` for Estonian words; English words, the other routes and the MCP server are not there yet.
+The rewrite is in progress. The server answers `/v2/{word}` for Estonian words and `/v2/{word}?lg=en` for English words. The other routes and the MCP server are not there yet.
 
 ## Run
 
@@ -11,6 +11,7 @@ The server needs an Ekilex API key.
 ```sh
 EKILEX_API_KEY=<key> cargo run
 curl http://127.0.0.1:8083/v2/maja
+curl 'http://127.0.0.1:8083/v2/house?lg=en'
 ```
 
 Or in a container:

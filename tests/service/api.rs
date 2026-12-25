@@ -32,7 +32,7 @@ async fn a_word_has_the_same_json_as_in_typescript() {
             "requestedWord": "aitäh",
             "estonianWord": "aitäh",
             "searchResult": serde_json::from_str::<Value>(&recorded("aitah", "expected.json")).unwrap(),
-            "translations": [{ "from": "et", "to": "en", "input": "aitäh", "translations": [] }],
+            "translations": [{ "from": "et", "to": "en", "input": "aitäh", "translations": ["ta", "thank you", "thanks", "ty"] }],
         })
     );
 }
@@ -49,6 +49,63 @@ async fn an_unknown_word_has_an_empty_result_also_with_a_trailing_slash() {
         assert_eq!(response.status(), StatusCode::OK, "{path}");
         assert_eq!(json_body(response).await["searchResult"], json!([]), "{path}");
     }
+}
+
+#[tokio::test]
+async fn an_english_word_has_the_entries_of_its_first_translation() {
+    let setup = Setup::new().await;
+    setup.recorded_word("aitah").await;
+    let api = Api::start(&setup, ClientIpSource::ConnectInfo).await;
+
+    let response = api.get("/v2/thank%20you?lg=en").await;
+
+    let entries: Value = serde_json::from_str(&recorded("aitah", "expected.json")).unwrap();
+    assert_eq!(
+        json_body(response).await,
+        json!({
+            "requestedWord": "thank you",
+            "estonianWord": "aitäh",
+            "searchResult": entries,
+            "translations": [{ "from": "en", "to": "et", "input": "thank you", "translations": ["aitäh"] }],
+        })
+    );
+}
+
+#[tokio::test]
+async fn every_other_language_means_estonian() {
+    let setup = Setup::new().await;
+    setup.answer("/word/search/house/eki", &json!({ "words": [] })).await;
+    let api = Api::start(&setup, ClientIpSource::ConnectInfo).await;
+
+    for language in ["et", "EN", ""] {
+        let body = json_body(api.get(&format!("/v2/house?lg={language}")).await).await;
+
+        assert_eq!((&body["estonianWord"], &body["translations"][0]["from"]), (&json!("house"), &json!("et")));
+    }
+}
+
+#[tokio::test]
+async fn an_english_word_that_only_has_a_note_is_not_looked_up() {
+    let setup = Setup::new().await;
+    Mock::given(any()).respond_with(ResponseTemplate::new(200)).expect(0).mount(&setup.ekilex).await;
+    let api = Api::start(&setup, ClientIpSource::ConnectInfo).await;
+
+    let body = json_body(api.get("/v2/the?lg=en").await).await;
+
+    assert_eq!((&body["estonianWord"], &body["searchResult"]), (&json!(""), &json!([])));
+    assert_eq!(body["translations"][0]["translations"], json!(["- (määrav artikkel)"]));
+}
+
+#[tokio::test]
+async fn an_unknown_english_word_is_an_error() {
+    let setup = Setup::new().await;
+    let api = Api::start(&setup, ClientIpSource::ConnectInfo).await;
+
+    let response = api.get("/v2/xqzz?lg=en").await;
+
+    assert_eq!(response.status(), StatusCode::BAD_REQUEST);
+    let error = json!({ "message": "No Translation found for xqzz", "status": 400 });
+    assert_eq!(json_body(response).await, error);
 }
 
 #[tokio::test]
