@@ -4,6 +4,8 @@ updates:
     directory: "/"
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 3
     groups:
       cargo:
         applies-to: version-updates
@@ -12,6 +14,8 @@ updates:
     directory: "/"
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 3
     groups:
       github-actions:
         applies-to: version-updates
@@ -20,6 +24,8 @@ updates:
     directory: "/"
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 3
     groups:
       docker:
         applies-to: version-updates
@@ -28,6 +34,8 @@ updates:
     directory: "/"
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 3
     groups:
       rust-toolchain:
         applies-to: version-updates
